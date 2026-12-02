@@ -101,9 +101,9 @@
   }
   .button:hover { background: var(--seal); color: var(--paper); }
 
-  .portrait { position: relative; width: clamp(11rem, 20vw, 15rem); }
+  .portrait { position: relative; width: clamp(9.5rem, 14vw, 11.5rem); }
   .portrait img {
-    width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%;
+    width: 100%; height: auto; aspect-ratio: 140 / 191; object-fit: cover;
     border: 6px solid #fff;
     box-shadow: 0 1px 0 var(--rule), 0 12px 30px -18px rgba(24, 35, 64, 0.45);
   }
@@ -111,8 +111,8 @@
 
   .seal {
     position: absolute;
-    width: 9.5rem; height: 9.5rem;
-    left: -5.75rem; bottom: 2.75rem;
+    width: 8rem; height: 8rem;
+    left: -5.25rem; bottom: 4.75rem;
     color: var(--seal);
     transform: rotate(-14deg);
     opacity: 0.88;
@@ -177,6 +177,9 @@
   .work .outcome { margin-top: 0.75rem; color: var(--ink); }
   @media (max-width: 760px) { .work { grid-template-columns: 1fr; } }
 
+  .icsi-photo { margin: 1.5rem 0 0; max-width: 14rem; }
+  .icsi-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 5px solid #fff; box-shadow: 0 1px 0 var(--rule); }
+  .icsi-photo figcaption { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.5rem; line-height: 1.4; }
   .service { list-style: none; margin: 0; padding: 0; }
   .service li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
   .service .when { color: var(--stamp-green); font-style: italic; }
@@ -262,8 +265,8 @@
         </div>
 
         <figure class="portrait">
-          <img src="assets/sonali-gupta.jpg" alt="Portrait of Sonali Gupta" width="800" height="800">
-          <figcaption>At the National Convention of Company Secretaries</figcaption>
+          <img src="assets/sonali-gupta-headshot.jpg" alt="Portrait of Sonali Gupta" width="140" height="191">
+          <figcaption>Company Secretary &amp; Legal Manager, Hero Cycles Limited</figcaption>
           <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <defs><path id="seal-ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
             <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="4"/>
@@ -287,7 +290,7 @@
       <dl class="schedule section-body">
         <div>
           <dt>Companies Act, 2013</dt>
-          <dd>Board, committee, EGM and AGM work end to end, statutory registers, annual reports and every ROC form from MGT-7 and AOC-4 to DIR-12 and CHG-1, with no late filings.</dd>
+          <dd>Board, committee, EGM and AGM work end to end, statutory registers, directors’ reports and annual reports, director and share compliances, dematerialisation, and every ROC form from MGT-7 and AOC-4 to DIR-12 and CHG-1, with no late filings.</dd>
         </div>
         <div>
           <dt>FEMA, RBI and ECB</dt>
@@ -301,7 +304,7 @@
         </div>
         <div>
           <dt>Contracts</dt>
-          <dd>250+ agreements drafted and vetted at Hero Cycles, from NDAs and MSAs to share purchase and banking agreements. Set up the agreement vault and trained 300+ employees on execution.</dd>
+          <dd>250+ agreements drafted and vetted at Hero Cycles, from NDAs and MSAs to share purchase and banking agreements. Set up the agreement vault, trained 300+ employees on execution, and runs a contract tracker with renewal alerts.</dd>
         </div>
         <div>
           <dt>Litigation</dt>
@@ -326,6 +329,14 @@
         <div>
           <dt>Product and scheme approvals</dt>
           <dd>BIS certification, the PLI scheme, EPR and pollution control board compliance, and trademarks.</dd>
+        </div>
+        <div>
+          <dt>Audits and due diligence</dt>
+          <dd>Statutory, secretarial, internal and cost audit coordination, with nil adverse observations in every secretarial audit, and due diligence for investors and lenders.</dd>
+        </div>
+        <div>
+          <dt>Board advisory</dt>
+          <dd>Legal adviser to the board at Machino Polymers, tracking regulatory amendments and briefing directors on what changes.</dd>
         </div>
         <div>
           <dt>Governance practices</dt>
@@ -359,14 +370,14 @@
             </tr>
             <tr>
               <td><span class="company">Machino Polymers Limited</span>
-                <span class="note">Gurugram. India’s largest PP compound manufacturer, ₹1,000 crore turnover. Sole Company Secretary and legal adviser to the board, reporting to the CFO and MD.</span></td>
+                <span class="note">Gurugram. India’s largest PP compound manufacturer, ₹1,000 crore turnover, with seven group companies and a Dubai subsidiary. Sole Company Secretary and legal adviser to the board, reporting to the CFO and MD. Closed the compliance gaps raised by the internal auditor, including pending balance sheet filings.</span></td>
               <td data-label="Designation:">Company Secretary</td>
               <td data-label="Appointed:" class="nowrap">December 2023</td>
               <td data-label="Ceased:" class="nowrap">February 2025</td>
             </tr>
             <tr>
               <td><span class="company">Trimula Industries Limited</span>
-                <span class="note">Gulf Petrochem Group, Prayagraj. Sponge iron and iron billets, ₹550 crore turnover. Sole Company Secretary for over ten years, reporting to the MD.</span></td>
+                <span class="note">Gulf Petrochem Group, Prayagraj. Sponge iron and iron billets from a plant at Singrauli, M.P., ₹550 crore turnover, ₹37.5 crore paid-up capital, eight group companies. Sole Company Secretary for over ten years, reporting to the MD, later with one company secretary reporting to her.</span></td>
               <td data-label="Designation:">Company Secretary</td>
               <td data-label="Appointed:" class="nowrap">June 2013</td>
               <td data-label="Ceased:" class="nowrap">December 2023</td>
@@ -414,7 +425,13 @@
 
     <section class="section" id="icsi" aria-labelledby="icsi-title">
       <div class="section-head">
-        <h2 id="icsi-title">Service to the profession</h2>
+        <div>
+          <h2 id="icsi-title">Service to the profession</h2>
+          <figure class="icsi-photo">
+            <img src="assets/sonali-gupta.jpg" alt="Sonali Gupta at the National Convention of Company Secretaries" width="800" height="800" loading="lazy">
+            <figcaption>At the National Convention of Company Secretaries</figcaption>
+          </figure>
+        </div>
         <p>A decade with the Varanasi Chapter of NIRC-ICSI, alongside a full-time role.</p>
       </div>
       <ul class="service section-body">
@@ -433,7 +450,7 @@
       <div class="quals section-body">
         <div class="qual">
           <h3>Fellow, Institute of Company Secretaries of India</h3>
-          <p>Qualified December 2012<br>Membership no. <span class="nowrap">F9771</span></p>
+          <p>Enrolled 2007, Fellow since December 2012<br>Membership no. <span class="nowrap">F9771</span></p>
         </div>
         <div class="qual">
           <h3>Bachelor of Laws (LLB)</h3>
@@ -451,7 +468,6 @@
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact-intro">
-      <img class="headshot" src="assets/sonali-gupta-headshot.jpg" alt="Sonali Gupta" width="140" height="191">
       <div>
       <h2 id="contact-title">Hiring a Company Secretary in Delhi NCR?</h2>
       <p>Sonali is open to senior Company Secretary and Legal roles in Gurugram and Delhi NCR. Email is the quickest way to reach her.</p>
@@ -464,6 +480,7 @@
       <li><span>Phone</span><a href="tel:+918960630655">+91 89606 30655</a></li>
       <li><span>CV</span><a href="assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV (PDF)</a></li>
       <li><span>Based in</span>Gurugram, Haryana</li>
+      <li><span>Languages</span>English and Hindi</li>
     </ul>
   </div>
 </section>
