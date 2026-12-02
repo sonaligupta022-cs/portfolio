@@ -170,23 +170,19 @@
   .qual h3 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 0; }
   .qual p { margin: 0.4rem 0 0; color: var(--ink-muted); }
 
-  /* Placeholders for the review draft: replace before going live */
-  .ph {
-    background: repeating-linear-gradient(-45deg, #FFF6D6, #FFF6D6 6px, #FBEFC4 6px, #FBEFC4 12px);
-    outline: 1px dashed #B08A1E; outline-offset: 1px;
-    color: #6B5310; padding: 0 0.25em; border-radius: 2px;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  }
-  .draft-note {
-    background: #FFF6D6; border-bottom: 1px dashed #B08A1E; color: #6B5310;
-    font-size: 0.9rem; text-align: center; padding: 0.5rem 1rem; margin: 0;
-  }
   .work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 3rem; }
   .work li { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
   .work h3 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1.2; margin: 0 0 0.5rem; }
   .work p { margin: 0; color: var(--ink-muted); font-size: 1rem; line-height: 1.6; }
   .work .outcome { margin-top: 0.75rem; color: var(--ink); }
   @media (max-width: 760px) { .work { grid-template-columns: 1fr; } }
+
+  .service { list-style: none; margin: 0; padding: 0; }
+  .service li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+  .service .when { color: var(--stamp-green); font-style: italic; }
+  .service strong { display: block; font-weight: 700; line-height: 1.4; }
+  .service span.detail { color: var(--ink-muted); }
+  @media (max-width: 760px) { .service li { grid-template-columns: 1fr; gap: 0.2rem; } }
 
   /* Contact */
   .contact {
@@ -200,6 +196,8 @@
   .contact-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .contact-links a { color: var(--paper); font-size: 1.15rem; word-break: break-word; }
   .contact-links a:hover { color: #F2B8C0; }
+  .contact-intro { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .headshot { width: 5.5rem; height: auto; aspect-ratio: 140 / 191; object-fit: cover; border: 3px solid var(--paper); flex: none; }
   .contact-links span { display: block; color: #9FAABD; font-size: 0.9rem; font-style: italic; }
   .contact .button { background: var(--paper); color: var(--ink); }
   .contact .button:hover { background: #F2B8C0; color: var(--ink); }
@@ -228,8 +226,6 @@
 </style>
 </head>
 <body>
-<p class="draft-note">Review draft. Highlighted items are placeholders to be replaced with real details.</p>
-
 <div class="wrap">
   <header class="site-header">
     <a class="name" href="#top">Sonali Gupta, FCS</a>
@@ -238,6 +234,7 @@
         <li><a href="#practice">Practice</a></li>
         <li><a href="#appointments">Appointments</a></li>
         <li><a href="#work">Selected work</a></li>
+        <li><a href="#icsi">ICSI</a></li>
         <li><a href="#qualifications">Qualifications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -252,21 +249,21 @@
           <p class="resolved-that">Resolved that</p>
           <h1 id="hero-title">
             <span class="person">Sonali Gupta,</span>
-            Fellow Company Secretary, keeps 29 companies on the right side of the law.
+            Fellow Company Secretary, keeps 14 companies on the right side of the law.
           </h1>
           <p class="further">
-            <span class="resolved-that">Further resolved that</span> twelve years of Companies Act, FEMA, NCLT and contract work across steel, coal, polymers and bicycles are now available for a senior Company Secretary and Legal role in Gurugram or Delhi NCR.
+            <span class="resolved-that">Further resolved that</span> thirteen years of Companies Act, FEMA, NCLT and contract work across steel, polymers and bicycles, without a single regulatory penalty or adverse secretarial audit observation, are now available for a senior Company Secretary and Legal role in Gurugram or Delhi NCR.
           </p>
           <div class="hero-actions">
             <a class="button" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a>
             <a href="https://www.linkedin.com/in/sonaligupta-677081153" rel="noopener">View LinkedIn profile</a>
-            <a class="ph" href="#">Download CV (PDF)</a>
+            <a href="assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV (PDF)</a>
           </div>
         </div>
 
         <figure class="portrait">
           <img src="assets/sonali-gupta.jpg" alt="Portrait of Sonali Gupta" width="800" height="800">
-          <figcaption>Group Company Secretary, Hero Cycles Limited</figcaption>
+          <figcaption>At the National Convention of Company Secretaries</figcaption>
           <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <defs><path id="seal-ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
             <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="4"/>
@@ -290,19 +287,11 @@
       <dl class="schedule section-body">
         <div>
           <dt>Companies Act, 2013</dt>
-          <dd>Secretarial compliance and governance across the group’s companies.</dd>
+          <dd>Board, committee, EGM and AGM work end to end, statutory registers, annual reports and every ROC form from MGT-7 and AOC-4 to DIR-12 and CHG-1, with no late filings.</dd>
         </div>
         <div>
-          <dt>FEMA and RBI compliance</dt>
-          <dd>Overseas investment reporting, including Annual Performance Reports and FLA returns.</dd>
-        </div>
-        <div>
-          <dt>NCLT and NCLAT</dt>
-          <dd>Attending hearings on behalf of the company and managing litigation before the company law tribunals.</dd>
-        </div>
-        <div>
-          <dt>Foreign subsidiary governance</dt>
-          <dd>Board and compliance oversight for overseas group companies.
+          <dt>FEMA, RBI and ECB</dt>
+          <dd>APR and FLA returns, LEI registration, and compliance for wholly owned foreign and step-down subsidiaries, including share allotments.
             <ul class="subsidiaries" aria-label="Subsidiaries">
               <li>Hero International BV</li>
               <li>Insync Bikes, UK</li>
@@ -312,19 +301,35 @@
         </div>
         <div>
           <dt>Contracts</dt>
-          <dd>More than 300 agreements drafted and vetted at Hero Cycles, from NDAs to share purchase and service agreements, kept in an agreement vault she set up.</dd>
+          <dd>250+ agreements drafted and vetted at Hero Cycles, from NDAs and MSAs to share purchase and banking agreements. Set up the agreement vault and trained 300+ employees on execution.</dd>
         </div>
         <div>
-          <dt>Banking and credit</dt>
-          <dd>Credit facility documentation, liaison with lending banks and credit rating agencies, and cost audit coordination.</dd>
+          <dt>Litigation</dt>
+          <dd>NCLT and NCLAT hearings with external counsel, and legal notices and replies to authorities, suppliers and customers.</dd>
         </div>
         <div>
-          <dt>Board and general meetings</dt>
-          <dd>Running board meetings and AGMs end to end, and coordinating the secretarial audit.</dd>
+          <dt>Capital raising</dt>
+          <dd>Private placements and rights issues, from documentation to regulatory filings.</dd>
         </div>
         <div>
-          <dt>Imports and government liaison</dt>
-          <dd>Port receipt, customs clearance, railway indents, freight and stock sale for bulk coal imports.</dd>
+          <dt>Banking documents</dt>
+          <dd>Risk review of facility agreements, banking documentation and credit rating liaison.</dd>
+        </div>
+        <div>
+          <dt>Data protection</dt>
+          <dd>Introduced a DPDPA 2023 compliance framework across the Hero Cycles group.</dd>
+        </div>
+        <div>
+          <dt>Workplace compliance</dt>
+          <dd>POSH committee management and training across units, and labour law compliance.</dd>
+        </div>
+        <div>
+          <dt>Product and scheme approvals</dt>
+          <dd>BIS certification, the PLI scheme, EPR and pollution control board compliance, and trademarks.</dd>
+        </div>
+        <div>
+          <dt>Governance practices</dt>
+          <dd>Quarterly compliance certificates from every head of department, and arm’s length certificates on related party transactions from the statutory auditor.</dd>
         </div>
       </dl>
     </section>
@@ -332,7 +337,7 @@
     <section class="section" id="appointments" aria-labelledby="appointments-title">
       <div class="section-head">
         <h2 id="appointments-title">Register of appointments</h2>
-        <p>Twelve years as Company Secretary, most recent first.</p>
+        <p>Thirteen years as Company Secretary, most recent first.</p>
       </div>
       <div class="section-body">
         <table class="register">
@@ -347,24 +352,24 @@
           <tbody>
             <tr>
               <td><span class="company">Hero Cycles Limited</span>
-                <span class="note">India’s largest bicycle manufacturer. Secretarial for 29 domestic and international group companies, a team of three company secretaries, reporting to the CFO.</span></td>
-              <td data-label="Designation:">Group Company Secretary &amp; Manager Legal</td>
+                <span class="note">Gurugram. India’s largest cycle manufacturer. Secretarial for Hero Cycles and 13 group companies, including foreign subsidiaries, with three company secretaries reporting to her. Reports to the CFO.</span></td>
+              <td data-label="Designation:">Company Secretary &amp; Legal Manager</td>
               <td data-label="Appointed:" class="nowrap">March 2025</td>
               <td data-label="Ceased:" class="continuing">Continuing</td>
             </tr>
             <tr>
               <td><span class="company">Machino Polymers Limited</span>
-                <span class="note">Gurugram. Legal and compliance for seven group companies and a Dubai subsidiary; cleared the filing backlog raised by the internal auditor.</span></td>
+                <span class="note">Gurugram. India’s largest PP compound manufacturer, ₹1,000 crore turnover. Sole Company Secretary and legal adviser to the board, reporting to the CFO and MD.</span></td>
               <td data-label="Designation:">Company Secretary</td>
               <td data-label="Appointed:" class="nowrap">December 2023</td>
-              <td data-label="Ceased:" class="continuing">Continuing</td>
+              <td data-label="Ceased:" class="nowrap">February 2025</td>
             </tr>
             <tr>
               <td><span class="company">Trimula Industries Limited</span>
-                <span class="note">Prayagraj. A ₹500 crore steel and coal group of eight companies, including a steel plant at Singrauli, M.P. Secretarial, banking and credit rating work, with one company secretary reporting to her.</span></td>
+                <span class="note">Gulf Petrochem Group, Prayagraj. Sponge iron and iron billets, ₹550 crore turnover. Sole Company Secretary for over ten years, reporting to the MD.</span></td>
               <td data-label="Designation:">Company Secretary</td>
               <td data-label="Appointed:" class="nowrap">June 2013</td>
-              <td data-label="Ceased:" class="nowrap">May 2024</td>
+              <td data-label="Ceased:" class="nowrap">December 2023</td>
             </tr>
             <tr>
               <td><span class="company">Manoj Kr. Mandal &amp; Associates</span>
@@ -381,17 +386,17 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Four matters that show the range of the role, from capital raising to imports.</p>
+        <p>Four matters that show the range of the role, from capital raising to bank negotiations.</p>
       </div>
       <ul class="work section-body">
         <li>
-          <h3>A ₹104 crore strategic investment</h3>
-          <p>In 2014 the Gulf Petrochem group took a 50% stake in Trimula Industries. Working with EY and the legal advisers, Sonali ran the due diligence, prepared every document and allotted ₹104 crore of equity to Gulf Ispat by private placement, followed by a further ₹22 crore.</p>
+          <h3>A ₹144 crore private placement</h3>
+          <p>In 2014 the Gulf Petrochem group came in as a 50% shareholder in Trimula Industries. Working with EY and the legal advisers, Sonali ran the due diligence, prepared every document and completed ₹144 crore of private placements to the new investor.</p>
           <p class="outcome">Trimula became a company run jointly by two groups, each with its own directors.</p>
         </li>
         <li>
-          <h3>A ₹150 crore coal import from the UAE</h3>
-          <p>In 2016 she ran an import end to end, well outside the usual secretarial brief: receiving cargo at port, customs clearance, railway indent booking, freight payment, warehousing and sale to buyers.</p>
+          <h3>A ₹150 crore coal import</h3>
+          <p>In 2016 she ran an import end to end, well outside the usual secretarial brief: legal and FEMA documentation, receiving cargo at port, customs clearance, railway indent booking, freight, warehousing and sale to buyers.</p>
           <p class="outcome">Delivered from port to final buyers.</p>
         </li>
         <li>
@@ -400,10 +405,23 @@
           <p class="outcome">The preference share subscription went through.</p>
         </li>
         <li>
-          <h3>Group secretarial for 29 companies</h3>
-          <p>At Hero Cycles she is Group Company Secretary for 29 domestic and international companies, with three company secretaries reporting to her, and runs board, committee and annual general meetings across the group.</p>
-          <p class="outcome">Set up the group’s agreement vault, holding 300+ agreements she drafted or vetted.</p>
+          <h3>Better terms on ₹175 crore of bank facilities</h3>
+          <p>At Hero Cycles she reviewed the documents for an SBI ₹150 crore working capital facility and an ICICI ₹25 crore paying agent facility for clauses that put the company at risk.</p>
+          <p class="outcome">Negotiated the unfavourable clauses out.</p>
         </li>
+      </ul>
+    </section>
+
+    <section class="section" id="icsi" aria-labelledby="icsi-title">
+      <div class="section-head">
+        <h2 id="icsi-title">Service to the profession</h2>
+        <p>A decade with the Varanasi Chapter of NIRC-ICSI, alongside a full-time role.</p>
+      </div>
+      <ul class="service section-body">
+        <li><span class="when">2023–2024</span><span><strong>Chairperson, Varanasi Chapter</strong><span class="detail">Led the chapter from January 2023 to January 2024.</span></span></li>
+        <li><span class="when">Varanasi</span><span><strong>Organised the National ICSI Convention</strong><span class="detail">More than 2,500 company secretaries attended from across India.</span></span></li>
+        <li><span class="when">Two terms</span><span><strong>Management Committee member, Varanasi Chapter</strong><span class="detail">Elected for two consecutive terms.</span></span></li>
+        <li><span class="when">2014–2018</span><span><strong>Faculty, Varanasi Chapter</strong><span class="detail">Trained CS students, and gave guest lectures at MBA colleges and ICAI.</span></span></li>
       </ul>
     </section>
 
@@ -415,7 +433,7 @@
       <div class="quals section-body">
         <div class="qual">
           <h3>Fellow, Institute of Company Secretaries of India</h3>
-          <p>Enrolled 2007, qualified 2012<br>Membership no. <span class="ph nowrap">FCS 00000</span></p>
+          <p>Qualified December 2012<br>Membership no. <span class="nowrap">F9771</span></p>
         </div>
         <div class="qual">
           <h3>Bachelor of Laws (LLB)</h3>
@@ -432,21 +450,25 @@
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div>
+    <div class="contact-intro">
+      <img class="headshot" src="assets/sonali-gupta-headshot.jpg" alt="Sonali Gupta" width="140" height="191">
+      <div>
       <h2 id="contact-title">Hiring a Company Secretary in Delhi NCR?</h2>
       <p>Sonali is open to senior Company Secretary and Legal roles in Gurugram and Delhi NCR. Email is the quickest way to reach her.</p>
+      </div>
     </div>
     <ul class="contact-links">
       <li><a class="button" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a></li>
       <li><span>Email</span><a href="mailto:sonali_gupta22@ymail.com">sonali_gupta22@ymail.com</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sonaligupta-677081153" rel="noopener">linkedin.com/in/sonaligupta-677081153</a></li>
-      <li><span>Phone</span><span class="ph" style="display:inline;font-style:normal;color:#6B5310">+91 00000 00000</span></li>
+      <li><span>Phone</span><a href="tel:+918960630655">+91 89606 30655</a></li>
+      <li><span>CV</span><a href="assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV (PDF)</a></li>
       <li><span>Based in</span>Gurugram, Haryana</li>
     </ul>
   </div>
 </section>
 <footer class="site-footer">
-  <div class="wrap">Sonali Gupta, FCS, LLB. Gurugram, Haryana.</div>
+  <div class="wrap">Sonali Gupta, FCS, LLB, B.Com. Gurugram, Haryana.</div>
 </footer>
 
 <script>
