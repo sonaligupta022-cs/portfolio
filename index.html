@@ -104,7 +104,7 @@
   .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
   .hero-photo { position: relative; margin: 0; justify-self: end; width: min(100%, 420px); }
   .hero-photo .ph { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 900 / 1300; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 12%; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .hero-photo figcaption { position: absolute; left: -28px; bottom: 34px; max-width: 250px; padding: .85rem 1.1rem; border-radius: 16px; background: rgba(12,32,28,.9); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: .88rem; line-height: 1.4; color: rgba(255,255,255,.9); }
   .hero-photo figcaption b { display: block; color: var(--mint); font-weight: 600; font-size: .78rem; margin-bottom: .2rem; }
   .hero .tag { background: rgba(255,255,255,.1); color: #E7F4F0; border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); letter-spacing: .02em; }
@@ -136,12 +136,12 @@
   .sign .script { font-family: var(--serif); font-style: italic; font-size: 2rem; line-height: 1; padding: .55rem 1.1rem; background: var(--white); border-radius: 12px; box-shadow: 0 6px 20px rgba(18,22,25,.05); }
   .sign small { color: var(--ink-2); font-size: .95rem; line-height: 1.4; }
   .photo-card { position: relative; }
-  .photo-card .frame { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 1 / 1.02; box-shadow: 0 30px 60px -25px rgba(15,39,35,.35); }
-  .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.12); }
+  .photo-card .frame { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px -25px rgba(15,39,35,.35); }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 6%; }
   .float-card { position: absolute; left: -26px; bottom: -40px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); padding: 1.1rem 1.4rem; border-radius: 20px; box-shadow: 0 20px 40px -12px rgba(18,22,25,.22); }
   .float-card b { display: block; font-size: 2.6rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--forest-3); }
   .float-card span { display: block; margin-top: .35rem; color: var(--ink-2); font-size: .9rem; line-height: 1.35; }
-  .float-card.two { left: auto; right: -20px; bottom: auto; top: 28px; display: flex; align-items: center; gap: .7rem; padding: .75rem 1rem; }
+  .float-card.two { left: auto; right: -20px; bottom: 110px; top: auto; display: flex; align-items: center; gap: .7rem; padding: .75rem 1rem; }
   .float-card.two .dot { width: 10px; height: 10px; border-radius: 50%; background: #3BB273; box-shadow: 0 0 0 0 rgba(59,178,115,.5); }
   .float-card.two span { margin: 0; color: var(--ink); font-weight: 550; }
 
@@ -431,7 +431,7 @@
       </div>
       </div>
       <figure class="hero-photo">
-        <div class="ph"><img src="assets/sonali-gupta-convention.jpg" alt="Sonali Gupta at the 51st National Convention of Company Secretaries, Varanasi" width="900" height="1607" fetchpriority="high"></div>
+        <div class="ph"><img src="assets/sonali-gupta.jpg" alt="Sonali Gupta at the 51st National Convention of Company Secretaries, Varanasi" width="800" height="800" fetchpriority="high"></div>
         <figcaption><b>Varanasi</b>At the 51st National Convention of Company Secretaries, which she organised</figcaption>
       </figure>
     </div>
@@ -451,7 +451,7 @@
         </div>
       </div>
       <figure class="photo-card rv" style="--d:.1s;margin:0">
-        <div class="frame"><img src="assets/sonali-gupta.jpg" alt="Sonali Gupta speaking at an ICSI convention" width="800" height="800"></div>
+        <div class="frame"><img src="assets/sonali-gupta-convention.jpg" alt="Sonali Gupta at the National Convention of Company Secretaries, Varanasi" width="900" height="1607" loading="lazy"></div>
         <div class="float-card"><b>13+</b><span>Years of<br>practice</span></div>
         <div class="float-card two"><span class="dot"></span><span>Open to senior CS roles in Delhi NCR</span></div>
       </figure>
