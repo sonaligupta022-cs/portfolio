@@ -258,6 +258,10 @@
   .ways span { display: inline-flex; align-items: center; gap: .5rem; }
   .ways span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.4); }
 
+  .bg-5 { background: radial-gradient(70% 60% at 30% 25%, #3E5C8A, transparent 70%), linear-gradient(160deg, #1D2E4A, #0B131F); }
+  .bg-5::before { content: ""; position: absolute; left: 14%; right: 14%; top: 14%; height: 24%; border: 2px dashed rgba(255,255,255,.32); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .bg-5::after { content: ""; position: absolute; left: calc(14% - 8px); right: calc(14% - 8px); top: calc(38% - 9px); height: 18px; background: radial-gradient(circle at 9px 50%, rgba(255,255,255,.75) 0 7px, transparent 8px), radial-gradient(circle at calc(100% - 9px) 50%, #6CC6B1 0 7px, transparent 8px); }
+
   /* ============ Career cards ============ */
   .career { padding: clamp(80px, 10vw, 130px) 0; background: var(--sand); }
   .eyebrow-dot { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink-2); font-weight: 500; font-size: .95rem; }
@@ -418,6 +422,7 @@
   <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6M11 7l-4 4 6 6 4-4M9 13l-6 6M4 21h9"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -600,6 +605,17 @@
             <div class="more"><div>
               <p>Private placements, due diligence with investors' advisers, and bank facility documents reviewed for clauses that put the company at risk.</p>
               <div class="chips"><span>₹144 Cr placement</span><span>₹175 Cr facilities</span><span>Credit ratings</span></div>
+            </div></div>
+          </div>
+        </article>
+        <article class="svc rv" tabindex="0" style="--d:.24s">
+          <div class="bg bg-5"></div>
+          <span class="big-ico"><svg class="i"><use href="#i-flag"/></svg></span>
+          <div class="body">
+            <h3>Overseas entity &amp; ODI setup</h3>
+            <div class="more"><div>
+              <p>Foreign company incorporation, setup documentation, ODI route review and filings, and subsidiary integration under group governance.</p>
+              <div class="chips"><span>ODI route &amp; filings</span><span>Subsidiary setup</span><span>FEMA &amp; RBI</span></div>
             </div></div>
           </div>
         </article>

@@ -138,6 +138,7 @@
 
   /* ============ Practice ============ */
   .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .notes .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card { position: relative; background: #fff; border: 1px solid #D7DCE4; padding: 1.5rem 1.6rem 1.5rem; box-shadow: 3px 4px 0 rgba(30,42,68,.08); }
   .card:nth-child(odd) { transform: rotate(-.6deg); }
   .card:nth-child(even) { transform: rotate(.5deg); }
@@ -409,7 +410,7 @@
   <!-- ============ B. Practice ============ -->
   <section class="sheet" id="practice" style="--c:var(--t-practice)" aria-labelledby="practice-title">
     <div class="sheet-head">
-      <div><h2 id="practice-title">What she takes off your desk</h2><p>Four kinds of work a growing group hands to its company secretary.</p></div>
+      <div><h2 id="practice-title">What she takes off your desk</h2><p>Five kinds of work a growing group hands to its company secretary.</p></div>
       <div class="ref"><b>Divider B</b>Practice</div>
     </div>
     <div class="notes">
@@ -432,6 +433,11 @@
         <h3>Capital &amp; banking</h3>
         <p>Private placements, due diligence with investors' advisers, and bank facility documents reviewed for clauses that put the company at risk.</p>
         <ul class="chips"><li>₹144 Cr placement</li><li>₹175 Cr facilities</li><li>Credit ratings</li></ul>
+      </article>
+      <article class="card">
+        <h3>Overseas entity &amp; ODI setup</h3>
+        <p>Foreign company incorporation, setup documentation, ODI route review and filings, and subsidiary integration under group governance.</p>
+        <ul class="chips"><li>ODI route &amp; filings</li><li>Subsidiary setup</li><li>FEMA &amp; RBI</li></ul>
       </article>
     </div>
     <div class="ways">
