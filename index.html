@@ -285,9 +285,11 @@
 
   /* ============ Matters (big numbers strip) ============ */
   .matters { padding: clamp(80px, 10vw, 130px) 0; }
-  .matters-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-  .matter { padding: 2rem 1.6rem 0 0; }
-  .matter + .matter { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+  .matters-lead { margin: -1.6rem 0 2.6rem; max-width: 44rem; color: var(--ink-2); font-size: 1.1rem; }
+  .matters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .matter { padding: 2rem 1.6rem 2.2rem; border-left: 1px solid var(--line); }
+  .matter:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .matter:nth-child(n+4) { border-top: 1px solid var(--line); }
   .matter b { display: block; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -.045em; line-height: 1; color: var(--forest-3); }
   .matter h3 { margin: .9rem 0 .4rem; font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
   .matter p { margin: 0; color: var(--ink-2); font-size: .95rem; }
@@ -354,8 +356,9 @@
     .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cred .wrap { grid-template-columns: 1fr; }
     .matters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .matter:nth-child(3) { padding-left: 0; border-left: 0; }
-    .matter:nth-child(n+3) { margin-top: 2rem; border-top: 1px solid var(--line); }
+    .matter:nth-child(n) { padding-left: 1.6rem; border-left: 1px solid var(--line); border-top: 0; }
+    .matter:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .matter:nth-child(n+3) { border-top: 1px solid var(--line); }
     .skills-head { grid-template-columns: 1fr; }
     .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .foot { grid-template-columns: 1fr 1fr; }
@@ -392,8 +395,8 @@
     .skill { padding: 1.5rem 1.3rem; }
     .skills-count { gap: 1.4rem; }
     .matters-grid { grid-template-columns: 1fr; }
-    .matter, .matter + .matter { padding: 1.6rem 0 0; border-left: 0; margin-top: 1.6rem; border-top: 1px solid var(--line); }
-    .matter:first-child { margin-top: 0; border-top: 0; }
+    .matter:nth-child(n) { padding: 1.6rem 0; border-left: 0; border-top: 1px solid var(--line); }
+    .matter:first-child { border-top: 0; }
     .foot { grid-template-columns: 1fr; }
     .foot figure { width: 150px; }
   }
@@ -732,11 +735,14 @@
   <section class="matters" id="matters" aria-labelledby="matters-title">
     <div class="wrap">
       <h2 class="sec-title rv" id="matters-title">Selected <em>work</em></h2>
+      <p class="matters-lead rv">Six matters, newest first, that show the range of the job: governance at group scale, banking, cross-border structures, the profession and two transactions run end to end.</p>
       <div class="matters-grid">
-        <div class="matter rv"><b>₹144 Cr</b><h3>A new partnership taking a 50% stake</h3><p>Due diligence with EY and Diwan Ji Desai, transaction documents, filings and allotment through to closure.</p><small>Trimula Industries, 2014</small></div>
-        <div class="matter rv" style="--d:.06s"><b>₹150 Cr</b><h3>Statutory &amp; commercial execution, import to sale</h3><p>Trade agreements, FEMA filings and remittances, customs, port, rail freight and buyer delivery.</p><small>Trimula Industries, 2016</small></div>
-        <div class="matter rv" style="--d:.12s"><b>Dubai</b><h3>Preference shares in a Dubai subsidiary</h3><p>Reviewed UAE company law to validate the structure, clarified the provisions with Dubai authorities and led the allotment.</p><small>Machino Polymers, 2024</small></div>
-        <div class="matter rv" style="--d:.18s"><b>₹175 Cr</b><h3>Risky bank clauses removed</h3><p>SBI working capital and ICICI paying agent facilities, renegotiated.</p><small>Hero Cycles, 2025</small></div>
+        <div class="matter rv"><b>28</b><h3>One governance system for 28 entities</h3><p>Anchors secretarial and legal work for Hero Cycles’ domestic and overseas entities with a team of three: every ROC filing on time, an agreement vault, 300+ employees trained and a DPDPA 2023 framework across the group.</p><small>Hero Cycles, 2025 to date</small></div>
+        <div class="matter rv" style="--d:0.06s"><b>₹175 Cr</b><h3>Bank facilities, minus the risky clauses</h3><p>Reviewed SBI’s ₹150 crore working capital and ICICI’s ₹25 crore paying agent facility documents and negotiated out the clauses that exposed the company.</p><small>Hero Cycles, 2025</small></div>
+        <div class="matter rv" style="--d:0.12s"><b>Dubai</b><h3>Preference shares where only equity was expected</h3><p>Reviewed UAE company law to validate the structure, clarified the provisions with Dubai authorities and completed the allotment in the subsidiary.</p><small>Machino Polymers, 2024</small></div>
+        <div class="matter rv"><b>2,500+</b><h3>The National ICSI Convention, in Varanasi for the first time</h3><p>As Chapter Chairperson, brought the convention to the city for 2,500+ company secretaries, alongside seminars, college sessions and Career Education Programmes in schools.</p><small>ICSI Varanasi Chapter, 2023</small></div>
+        <div class="matter rv" style="--d:0.06s"><b>₹150 Cr</b><h3>A coal import, from contract to buyer</h3><p>Owned the statutory and commercial chain: trade agreements, FEMA filings and remittances, customs, port handling, rail freight, accounting and delivery to buyers.</p><small>Trimula Industries, 2016</small></div>
+        <div class="matter rv" style="--d:0.12s"><b>₹144 Cr</b><h3>A new 50% partner, brought in cleanly</h3><p>Ran legal and compliance due diligence with EY and Diwan Ji Desai, then the transaction documents, private placement filings, share allotment and the new directors’ induction through to closure.</p><small>Trimula Industries, 2014</small></div>
       </div>
     </div>
   </section>
