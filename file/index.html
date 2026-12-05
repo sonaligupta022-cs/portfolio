@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonali Gupta, FCS — The Case File</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sonaligupta.com/">
+<meta name="description" content="The case file of Sonali Gupta, Fellow Company Secretary and Legal Manager, Gurugram: company law, contracts, FEMA and group governance.">
+<meta name="theme-color" content="#2F3B33">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #2F3B33;
+    --desk-2: #26302A;
+    --manila: #E2C48C;
+    --manila-2: #CDAA6C;
+    --manila-3: #B48F52;
+    --paper: #FBFBF7;
+    --rule: #DCE3EA;
+    --ink: #1E2A44;
+    --ink-2: #4A5468;
+    --ink-3: #7A8293;
+    --tape: #B3261E;
+    --tape-2: #8E1C16;
+    --stamp: #5B3E96;
+    --t-profile: #E7A79E;
+    --t-practice: #9DB9DA;
+    --t-skills: #F0D673;
+    --t-record: #A8CBA2;
+    --t-matters: #C3B3DE;
+    --t-contact: #EDB27C;
+    --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.55; color: var(--ink);
+    background-color: var(--desk);
+    background-image:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.06), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 5px);
+    background-attachment: fixed; min-height: 100vh;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid #F0D673; outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--paper); padding: .6rem 1rem; border-radius: 6px; }
+  .skip:focus { top: 1rem; }
+
+  /* ============ Desk top strip ============ */
+  .desk-top { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #D7DDD3; font-size: .95rem; }
+  .desk-top b { font-stretch: 75%; font-weight: 750; font-size: 1.35rem; letter-spacing: -.01em; color: #F4F1E6; }
+  .desk-top nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .desk-top a { text-decoration: none; border-bottom: 1px solid rgba(215,221,211,.4); }
+  .desk-top a:hover { border-color: #F4F1E6; color: #fff; }
+
+  /* ============ Folder ============ */
+  .folder { position: relative; width: min(1180px, calc(100% - 32px)); margin: 56px auto 80px; }
+  .folder-back { position: absolute; inset: 22px -14px -16px -14px; background: var(--manila-2); border-radius: 4px 14px 10px 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); }
+  .folder-back::before { content: "F9771"; position: absolute; left: 22px; top: -22px; height: 34px; padding: 4px 16px 0; background: var(--manila-2); border-radius: 8px 8px 0 0; font-stretch: 70%; font-weight: 700; font-size: .95rem; color: rgba(30,42,68,.65); }
+
+  /* tabs */
+  .tabs { position: relative; z-index: 2; display: flex; gap: 6px; padding-left: 116px; margin: 0; list-style: none; }
+  .tab { position: relative; display: block; padding: .62rem 1.25rem .85rem; margin-bottom: -10px; border-radius: 10px 10px 0 0; background: var(--c); color: var(--ink); text-decoration: none; font-stretch: 82%; font-weight: 650; font-size: 1rem; letter-spacing: .005em; border: 0; cursor: pointer; box-shadow: inset 0 -10px 12px -10px rgba(0,0,0,.25); transition: transform .25s ease; transform: translateY(var(--lift, 6px)); }
+  .tab:hover { --lift: 0px; }
+  .tab[aria-selected="true"] { --lift: 0px; box-shadow: none; z-index: 3; }
+  .tab .n { font-weight: 400; opacity: .6; margin-right: .35rem; }
+
+  /* sheets */
+  .sheet { position: relative; z-index: 1; background: var(--paper); border-radius: 3px; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 10px 30px -12px rgba(0,0,0,.35); border-top: 10px solid var(--c); padding: 56px 64px 72px 128px; scroll-margin-top: 80px;
+    background-image: linear-gradient(90deg, transparent 96px, rgba(179,38,30,.35) 96px 97px, transparent 97px 100px, rgba(179,38,30,.35) 100px 101px, transparent 101px); }
+  /* punched holes + tag */
+  .sheet::before, .sheet::after { content: ""; position: absolute; left: 38px; width: 18px; height: 18px; border-radius: 50%; background: var(--desk-2); box-shadow: inset 0 2px 3px rgba(0,0,0,.6); }
+  .sheet::before { top: 140px; }
+  .sheet::after { top: 260px; }
+  .js .sheet + .sheet { margin-top: 0; }
+  .sheet + .sheet { margin-top: 28px; }
+  .sheet[hidden] { display: none; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; padding-bottom: 1.2rem; margin-bottom: 2.4rem; border-bottom: 2px solid var(--ink); }
+  .sheet-head h2 { margin: 0; font-stretch: 68%; font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .92; letter-spacing: -.015em; }
+  .sheet-head p { margin: .7rem 0 0; color: var(--ink-2); max-width: 36rem; }
+  .ref { flex: none; text-align: right; font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+  .ref b { display: block; font-stretch: 75%; font-size: 1.05rem; color: var(--ink); }
+
+  /* rubber stamp */
+  .stamp { display: inline-block; color: var(--stamp); border: 3px solid currentColor; border-radius: 8px; padding: .35rem .8rem .3rem; font-stretch: 72%; font-weight: 800; font-size: 1.15rem; line-height: 1.1; text-align: center; letter-spacing: .02em; transform: rotate(var(--r, -6deg)); mix-blend-mode: multiply; opacity: .88;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .stamp small { display: block; font-weight: 600; font-size: .72rem; letter-spacing: .04em; }
+  .stamp.red { color: var(--tape); }
+  .stamp.round { border-radius: 50%; width: 118px; height: 118px; display: inline-grid; place-items: center; border-width: 3px; outline: 1.5px solid currentColor; outline-offset: -9px; padding: 0; }
+
+  /* ============ Profile ============ */
+  .profile-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: start; }
+  .claim { margin: 0; font-stretch: 62%; font-weight: 850; font-size: clamp(3.6rem, 10vw, 8.6rem); line-height: .84; letter-spacing: -.02em; color: var(--ink); }
+  .claim span { display: block; }
+  .claim .w { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .lede { margin: 1.6rem 0 0; font-size: 1.2rem; max-width: 32rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 6px; font-weight: 650; font-stretch: 88%; text-decoration: none; border: 2px solid var(--ink); transition: background-color .2s, color .2s; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--tape); border-color: var(--tape); }
+  .btn.line:hover { background: var(--ink); color: var(--paper); }
+  .clipped { position: relative; margin: 0; padding: 12px 12px 46px; background: #fff; box-shadow: 0 14px 30px -14px rgba(30,42,68,.45); transform: rotate(2.2deg); }
+  .clipped img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; object-position: 50% 25%; }
+  .clipped figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: .86rem; color: var(--ink-2); line-height: 1.3; }
+  .clip { position: absolute; top: -26px; left: 34px; width: 26px; height: 74px; z-index: 2; }
+  .clipped .stamp { position: absolute; left: -64px; bottom: -34px; --r: -9deg; background: var(--paper); z-index: 3; }
+
+  .note { margin-top: 3.4rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
+  .note h3, .block-title { margin: 0 0 1rem; font-stretch: 75%; font-weight: 750; font-size: 1.5rem; letter-spacing: -.005em; }
+  .note p { margin: 0 0 1rem; max-width: 38rem; color: #2B3550; }
+  .sign { margin-top: 1.4rem; display: flex; align-items: center; gap: 1rem; }
+  .sign .sig { font-style: italic; font-weight: 300; font-stretch: 112%; font-size: 1.9rem; letter-spacing: -.02em; border-bottom: 1px solid var(--ink-3); padding: 0 .4rem; }
+  .sign small { color: var(--ink-2); font-size: .9rem; line-height: 1.35; }
+
+  .register { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .register caption { text-align: left; font-stretch: 75%; font-weight: 750; font-size: 1.5rem; margin-bottom: .6rem; }
+  .register th, .register td { padding: .62rem .2rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+  .register th { font-weight: 450; color: #2B3550; }
+  .register td { text-align: right; font-stretch: 72%; font-weight: 800; font-size: 1.55rem; color: var(--ink); white-space: nowrap; }
+  .register tr:last-child th, .register tr:last-child td { border-bottom: 2px solid var(--ink); }
+  .register small { display: block; color: var(--ink-3); font-size: .82rem; }
+
+  .creds { margin-top: 3.4rem; }
+  .creds ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .creds li { padding: 1rem 1.1rem 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .creds li:not(:nth-child(3n+1)) { padding-left: 1.1rem; border-left: 1px solid var(--rule); }
+  .creds b { display: block; font-weight: 650; }
+  .creds span { color: var(--ink-2); font-size: .92rem; }
+
+  /* ============ Practice ============ */
+  .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .card { position: relative; background: #fff; border: 1px solid #D7DCE4; padding: 1.5rem 1.6rem 1.5rem; box-shadow: 3px 4px 0 rgba(30,42,68,.08); }
+  .card:nth-child(odd) { transform: rotate(-.6deg); }
+  .card:nth-child(even) { transform: rotate(.5deg); }
+  .card h3 { margin: 0 -1.6rem 1.1rem; padding: 0 1.6rem .8rem; border-bottom: 1.5px solid rgba(179,38,30,.55); font-stretch: 78%; font-weight: 750; font-size: 1.45rem; line-height: 1.2; }
+  .card p { margin: 0; color: #2B3550; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .chips li { font-size: .84rem; padding: .22rem .6rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); font-weight: 550; }
+  .ways { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 220px 1fr; gap: 1rem; }
+  .ways ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+  .ways li::before { content: "✓"; color: var(--tape); font-weight: 800; margin-right: .45rem; }
+
+  /* ============ Skills ============ */
+  .skills-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.2rem; margin-bottom: 2rem; }
+  .tally { display: flex; gap: 2.2rem; }
+  .tally b { display: block; font-stretch: 65%; font-weight: 850; font-size: 3rem; line-height: 1; }
+  .tally span { color: var(--ink-2); font-size: .9rem; }
+  .search { position: relative; flex: 1 1 300px; max-width: 420px; }
+  .search input { width: 100%; padding: .85rem 1rem .85rem 2.7rem; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: inherit; color: var(--ink); }
+  .search input:focus { outline: 3px solid var(--t-skills); outline-offset: 2px; }
+  .search svg { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; width: 18px; height: 18px; stroke: var(--ink-2); fill: none; stroke-width: 2; }
+  .groups { columns: 2 380px; column-gap: 40px; }
+  .group { break-inside: avoid; margin: 0 0 2.2rem; }
+  .group h3 { margin: 0; font-stretch: 78%; font-weight: 750; font-size: 1.32rem; line-height: 1.2; display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--ink); }
+  .group h3 span { font-weight: 450; font-size: .95rem; color: var(--ink-3); font-stretch: 100%; white-space: nowrap; }
+  .group > p { margin: .7rem 0 0; font-size: .95rem; color: var(--ink-2); }
+  .group ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+  .group li { padding: .34rem 0 .34rem 1.4rem; border-bottom: 1px dotted #C9D0DA; position: relative; font-size: .98rem; }
+  .group li::before { content: ""; position: absolute; left: .15rem; top: .82rem; width: 9px; height: 9px; border: 1.5px solid var(--ink-3); border-radius: 2px; }
+  .filtering .group li { color: #A9AFBA; }
+  .filtering .group li.hit { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 55%, rgba(240,214,115,.75) 55%); }
+  .filtering .group li.hit::before { border-color: var(--tape); background: var(--tape); }
+  .filtering .group.miss { opacity: .4; }
+  .empty { display: none; padding: 1rem 1.2rem; border: 2px dashed var(--ink-3); margin-bottom: 2rem; }
+  .none .empty { display: block; }
+
+  /* ============ Record ============ */
+  .record { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 48px; align-items: start; }
+  .role { padding: 1.6rem 0 1.7rem; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 170px 1fr; gap: 1.4rem; }
+  .role:first-child { border-top: 0; padding-top: 0; }
+  .role:last-child { border-bottom: 2px solid var(--ink); }
+  .role .when { font-stretch: 75%; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .role .when small { display: block; font-stretch: 100%; font-weight: 400; color: var(--ink-3); font-size: .85rem; margin-top: .3rem; }
+  .role h3 { margin: 0; font-stretch: 78%; font-weight: 750; font-size: 1.5rem; line-height: 1.15; }
+  .role .org { margin: .2rem 0 .7rem; color: var(--tape); font-weight: 600; }
+  .role p { margin: 0 0 .7rem; color: #2B3550; }
+  .role ul { margin: 0; padding-left: 1.1rem; color: #2B3550; }
+  .role li { margin: .2rem 0; }
+  .role li::marker { color: var(--tape); }
+  .now { display: inline-block; margin-top: .5rem; }
+  .milestones { background: #EEF3EA; padding: 1.6rem 1.5rem 1.8rem; border: 1px solid #CBD9C4; position: sticky; top: 20px; }
+  .milestones h3 { margin: 0 0 .3rem; font-stretch: 75%; font-weight: 750; font-size: 1.5rem; }
+  .milestones > p { margin: 0 0 1rem; font-size: .88rem; color: var(--ink-2); }
+  .milestones ol { list-style: none; margin: 0; padding: 0; }
+  .milestones li { padding: .9rem 0; border-top: 1px solid #CBD9C4; }
+  .milestones .yr { font-stretch: 65%; font-weight: 850; font-size: 1.6rem; line-height: 1; color: #2F5E3A; }
+  .milestones b { display: block; margin-top: .25rem; font-weight: 650; font-size: .98rem; line-height: 1.3; }
+  .milestones span.d { display: block; margin-top: .25rem; font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+
+  /* ============ Matters ============ */
+  .exhibits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  .exhibit { position: relative; padding: 2rem 1.8rem 1.6rem; background: #fff; border: 1px solid #D7DCE4; box-shadow: 3px 4px 0 rgba(30,42,68,.08); }
+  .exhibit .tagx { position: absolute; top: -14px; right: 22px; background: var(--t-matters); padding: .2rem .75rem; font-stretch: 75%; font-weight: 700; font-size: .92rem; border-radius: 3px; }
+  .exhibit .amt { font-stretch: 62%; font-weight: 850; font-size: clamp(3rem, 6vw, 4.8rem); line-height: .9; letter-spacing: -.01em; }
+  .exhibit h3 { margin: .9rem 0 .4rem; font-stretch: 85%; font-weight: 700; font-size: 1.25rem; }
+  .exhibit p { margin: 0; color: #2B3550; }
+  .exhibit small { display: block; margin-top: 1rem; padding-top: .7rem; border-top: 1px dashed #C9D0DA; color: var(--ink-3); font-size: .88rem; }
+
+  /* ============ Contact ============ */
+  .contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: start; }
+  .index-card { background: #fff; border: 1px solid #D7DCE4; padding: 1.8rem 2rem 1rem; box-shadow: 4px 6px 0 rgba(30,42,68,.1); }
+  .index-card h3 { margin: 0 -2rem .4rem; padding: 0 2rem 1rem; border-bottom: 1.5px solid rgba(179,38,30,.55); font-stretch: 68%; font-weight: 850; font-size: 2.6rem; line-height: 1; }
+  .index-card dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; }
+  .index-card dt, .index-card dd { margin: 0; min-height: 2.8rem; display: flex; align-items: center; border-bottom: 1px solid #E3E9F1; }
+  .index-card dt:last-of-type, .index-card dd:last-of-type { border-bottom: 0; }
+  .index-card dt { color: var(--ink-3); font-size: .92rem; }
+  .index-card dd { font-weight: 550; flex-wrap: wrap; gap: .3rem .7rem; }
+  .copy { border: 1.5px solid var(--ink); background: none; border-radius: 4px; padding: .05rem .55rem; font-size: .82rem; cursor: pointer; }
+  .copy:hover { background: var(--ink); color: #fff; }
+  .contact .actions { margin-top: 2rem; }
+  .portrait { position: relative; margin: 0; padding: 12px 12px 44px; background: #fff; box-shadow: 0 14px 30px -14px rgba(30,42,68,.45); transform: rotate(-2deg); max-width: 340px; justify-self: end; }
+  .portrait img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; width: 100%; }
+  .portrait figcaption { position: absolute; left: 14px; bottom: 12px; font-size: .88rem; color: var(--ink-2); }
+  .contact .stamp { margin-top: 2.2rem; --r: -4deg; }
+  .colophon { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 0 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: #AEB8AC; font-size: .9rem; }
+  .colophon a { color: #E7ECE3; }
+
+  /* ============ Cover (closed file on load) ============ */
+  .cover-wrap { display: none; }
+  .js .cover-wrap { display: grid; position: fixed; inset: 0; z-index: 40; place-items: center; background: var(--desk); perspective: 2200px; transition: background-color .9s ease .9s, visibility 0s linear 1.9s; }
+  .cover { position: relative; width: min(1100px, calc(100% - 40px)); height: min(86vh, 760px); background: var(--manila); border-radius: 4px 14px 12px 12px; box-shadow: 0 40px 70px -24px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.08); transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.6,.05,.3,1) .75s, opacity .4s ease 1.55s; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+    background-image: radial-gradient(90% 60% at 20% 10%, rgba(255,255,255,.18), transparent 60%), repeating-linear-gradient(0deg, rgba(120,84,30,.04) 0 1px, transparent 1px 3px); }
+  .cover .crease { position: absolute; left: 34px; top: 0; bottom: 0; width: 2px; background: rgba(140,100,40,.25); box-shadow: 6px 0 0 rgba(255,255,255,.2); }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-left: 30px; }
+  .cover-top .dept { font-size: .95rem; color: rgba(30,42,68,.75); }
+  .cover-top .stamp { --r: 8deg; font-size: 1rem; }
+  .cover-body { padding-left: 30px; align-self: center; }
+  .fileno { font-stretch: 62%; font-weight: 850; font-size: clamp(3rem, 9vw, 7.5rem); line-height: .85; letter-spacing: -.01em; color: rgba(30,42,68,.92); margin: 0; }
+  .subject { margin: 1.4rem 0 0; display: grid; grid-template-columns: 90px 1fr; gap: .4rem 1rem; max-width: 640px; font-size: 1.05rem; }
+  .subject dt { color: rgba(30,42,68,.6); }
+  .subject dd { margin: 0; font-weight: 600; border-bottom: 1.5px solid rgba(30,42,68,.35); padding-bottom: .2rem; }
+  .docket { padding-left: 30px; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .95rem; color: rgba(30,42,68,.8); }
+  .docket span b { font-weight: 700; color: var(--ink); margin-right: .3rem; }
+  .tape { position: absolute; left: -2%; right: -2%; top: 56%; height: 22px; background: linear-gradient(180deg, var(--tape) 0 45%, var(--tape-2) 45% 55%, var(--tape) 55%); box-shadow: 0 3px 6px rgba(0,0,0,.25); transition: transform .7s cubic-bezier(.7,0,.3,1) .1s, opacity .3s ease .55s; }
+  .tape.v { left: auto; right: 22%; top: -2%; bottom: -2%; width: 22px; height: auto; background: linear-gradient(90deg, var(--tape) 0 45%, var(--tape-2) 45% 55%, var(--tape) 55%); }
+  .bow { position: absolute; right: calc(22% - 34px); top: calc(56% - 30px); width: 90px; height: 84px; transition: transform .7s cubic-bezier(.7,0,.3,1) .1s, opacity .3s ease .45s; }
+  .opening .tape { transform: translateX(110%); opacity: 0; }
+  .opening .tape.v { transform: translateY(-110%); }
+  .opening .bow { transform: translate(140px, -60px) rotate(40deg); opacity: 0; }
+  .opening .cover { transform: rotateY(-115deg); opacity: 0; }
+  .opening.cover-wrap { background-color: transparent; visibility: hidden; }
+  .cover-hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #D7DDD3; font-size: .9rem; }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .sheet { padding: 44px 32px 56px 72px; background-image: linear-gradient(90deg, transparent 52px, rgba(179,38,30,.35) 52px 53px, transparent 53px 56px, rgba(179,38,30,.35) 56px 57px, transparent 57px); }
+    .sheet::before, .sheet::after { left: 17px; width: 15px; height: 15px; }
+    .tabs { padding-left: 40px; }
+    .profile-grid, .note, .record, .contact { grid-template-columns: 1fr; }
+    .clipped { max-width: 360px; }
+    .creds ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .creds li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+    .creds li:nth-child(even) { padding-left: 1.1rem; border-left: 1px solid var(--rule); }
+    .milestones { position: static; }
+    .portrait { justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    .desk-top nav { display: none; }
+    .folder { margin-top: 24px; width: calc(100% - 16px); }
+    .folder-back { inset: 22px -4px -8px -4px; }
+    .folder-back::before { display: none; }
+    .tabs { position: sticky; top: 0; z-index: 10; overflow-x: auto; padding: 10px 4px 0; gap: 4px; background: var(--desk); scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; padding: .55rem .9rem .8rem; font-size: .95rem; }
+    .sheet { padding: 32px 20px 44px 44px; background-image: linear-gradient(90deg, transparent 30px, rgba(179,38,30,.35) 30px 31px, transparent 31px); }
+    .sheet::before, .sheet::after { left: 9px; width: 12px; height: 12px; }
+    .sheet-head { flex-direction: column; gap: .8rem; }
+    .ref { display: none; }
+    .notes, .exhibits { grid-template-columns: 1fr; }
+    .card:nth-child(n) { transform: none; }
+    .creds ul { grid-template-columns: 1fr; }
+    .creds li:nth-child(n) { padding-left: 0; border-left: 0; }
+    .role { grid-template-columns: 1fr; gap: .6rem; }
+    .ways { grid-template-columns: 1fr; }
+    .index-card { padding: 1.4rem 1.2rem .8rem; }
+    .index-card h3 { margin: 0 -1.2rem .4rem; padding: 0 1.2rem .9rem; font-size: 2rem; }
+    .index-card dl { grid-template-columns: 1fr; }
+    .index-card dt { min-height: 0; padding-top: .7rem; border-bottom: 0; font-size: .82rem; }
+    .index-card dd { min-height: 0; padding: .1rem 0 .7rem; word-break: break-word; }
+    .clipped .stamp { left: -10px; bottom: -30px; }
+    .tally { gap: 1.4rem; }
+    .subject { grid-template-columns: 70px 1fr; font-size: .95rem; }
+    .tape.v { right: 14%; }
+    .bow { right: calc(14% - 34px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .cover-wrap { display: none; }
+    .tab { transition: none; }
+  }
+  @media print {
+    body { background: #fff; }
+    .cover-wrap, .tabs, .desk-top nav { display: none !important; }
+    .sheet[hidden] { display: block !important; }
+    .sheet { box-shadow: none; break-before: page; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#file">Skip to the file</a>
+
+<!-- Closed file shown on load; the red tape comes off and the cover opens -->
+<div class="cover-wrap" id="cover-wrap" aria-hidden="true">
+  <div class="cover">
+    <span class="crease"></span>
+    <div class="cover-top">
+      <span class="dept">Company Secretarial &amp; Legal<br>Gurugram, Haryana</span>
+      <span class="stamp red">Confidential<small>for the board's eyes</small></span>
+    </div>
+    <div class="cover-body">
+      <p class="fileno">File no.<br>F9771</p>
+      <dl class="subject">
+        <dt>Subject</dt><dd>Sonali Gupta, FCS — Company Secretary &amp; Legal Manager</dd>
+        <dt>Opened</dt><dd>December 2012, Fellow of ICSI</dd>
+        <dt>Status</dt><dd>Active, open to senior CS roles in Delhi NCR</dd>
+      </dl>
+    </div>
+    <div class="docket">
+      <span><b>A</b>Profile</span><span><b>B</b>Practice</span><span><b>C</b>Skill set</span><span><b>D</b>Record</span><span><b>E</b>Matters</span><span><b>F</b>Contact</span>
+    </div>
+    <span class="tape"></span>
+    <span class="tape v"></span>
+    <svg class="bow" viewBox="0 0 90 84"><path d="M45 42 C25 20 4 18 6 34 C8 48 28 48 45 42Z" fill="#B3261E" stroke="#8E1C16" stroke-width="2"/><path d="M45 42 C65 20 86 18 84 34 C82 48 62 48 45 42Z" fill="#B3261E" stroke="#8E1C16" stroke-width="2"/><path d="M42 44 L28 80 L36 76 L44 82 L46 46Z" fill="#B3261E" stroke="#8E1C16" stroke-width="2"/><path d="M48 44 L62 78 L54 75 L47 82Z" fill="#9E2019" stroke="#8E1C16" stroke-width="2"/><rect x="39" y="36" width="12" height="12" rx="3" fill="#8E1C16"/></svg>
+  </div>
+  <p class="cover-hint">Opening the file…</p>
+</div>
+
+<header class="desk-top">
+  <b>Sonali Gupta, FCS</b>
+  <nav aria-label="Other ways to reach Sonali">
+    <a href="mailto:sonali_gupta22@ymail.com">Email</a>
+    <a href="https://www.linkedin.com/in/sonaligupta-677081153" rel="noopener">LinkedIn</a>
+    <a href="../assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV</a>
+  </nav>
+</header>
+
+<main class="folder" id="file">
+  <div class="folder-back" aria-hidden="true"></div>
+  <ul class="tabs" id="tabs" aria-label="Sections of the file">
+    <li><a class="tab" href="#profile" style="--c:var(--t-profile)"><span class="n">A</span>Profile</a></li>
+    <li><a class="tab" href="#practice" style="--c:var(--t-practice)"><span class="n">B</span>Practice</a></li>
+    <li><a class="tab" href="#skills" style="--c:var(--t-skills)"><span class="n">C</span>Skill set</a></li>
+    <li><a class="tab" href="#record" style="--c:var(--t-record)"><span class="n">D</span>Record</a></li>
+    <li><a class="tab" href="#matters" style="--c:var(--t-matters)"><span class="n">E</span>Matters</a></li>
+    <li><a class="tab" href="#contact" style="--c:var(--t-contact)"><span class="n">F</span>Contact</a></li>
+  </ul>
+
+  <!-- ============ A. Profile ============ -->
+  <section class="sheet" id="profile" style="--c:var(--t-profile)" aria-labelledby="profile-title">
+    <div class="profile-grid">
+      <div>
+        <h1 class="claim" id="profile-title" aria-label="Compliance without surprises"><span aria-hidden="true">Compliance</span><span class="w" aria-hidden="true">without</span><span aria-hidden="true">surprises</span></h1>
+        <p class="lede">Sonali Gupta, Fellow Company Secretary, keeps Indian manufacturing groups filed on time, their contracts sound and their boards on schedule.</p>
+        <div class="actions">
+          <a class="btn solid" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a>
+          <a class="btn line" href="../assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV</a>
+        </div>
+      </div>
+      <figure class="clipped">
+        <svg class="clip" viewBox="0 0 26 74" aria-hidden="true"><path d="M8 66V14a5 5 0 0 1 10 0v44a8 8 0 0 1-16 0V10a11 11 0 0 1 22 0v50" fill="none" stroke="#8A8F98" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <img src="../assets/sonali-gupta.jpg" alt="Sonali Gupta at the 51st National Convention of Company Secretaries, Varanasi" width="800" height="800">
+        <figcaption>Varanasi: at the 51st National Convention of Company Secretaries, which she organised</figcaption>
+        <span class="stamp">Filed on time<small>zero penalties, 13 years</small></span>
+      </figure>
+    </div>
+
+    <div class="note">
+      <div>
+        <h2 class="block-title">Governance for groups that grow across borders and boardrooms</h2>
+        <p>For thirteen years I have run the secretarial and legal function for manufacturing groups in steel, polymers and bicycles. Today that means Hero Cycles and 28 group companies, including subsidiaries in the Netherlands, the UK and Germany. I lead a team of 3 company secretaries.</p>
+        <p>My work is the quiet kind: filings made before they are due, board papers that are ready when directors need them, and contracts that do not come back to bite.</p>
+        <div class="sign"><span class="sig">Sonali Gupta</span><small>Company Secretary &amp; Legal Manager<br>Hero Cycles Limited, Gurugram</small></div>
+      </div>
+      <table class="register">
+        <caption>Register of the record</caption>
+        <tbody>
+          <tr><th scope="row">Years in practice</th><td>13+</td></tr>
+          <tr><th scope="row">Group companies today</th><td>28</td></tr>
+          <tr><th scope="row">Agreements vetted<small>NDAs to bank facilities</small></th><td>250+</td></tr>
+          <tr><th scope="row">Employees trained<small>On contract execution</small></th><td>300+</td></tr>
+          <tr><th scope="row">Convention delegates<small>National ICSI Convention</small></th><td>2,500+</td></tr>
+          <tr><th scope="row">Regulatory penalties</th><td>0</td></tr>
+          <tr><th scope="row">Adverse audit findings<small>In every secretarial audit</small></th><td>Nil</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="creds">
+      <h2 class="block-title">Credentials</h2>
+      <ul>
+        <li><b>Fellow Company Secretary</b><span>ICSI, membership no. F9771</span></li>
+        <li><b>Bachelor of Laws</b><span>Mahatma Gandhi Kashi Vidyapith, third in batch</span></li>
+        <li><b>Bachelor of Commerce</b><span>Harishchandra College, VBS Purvanchal University</span></li>
+        <li><b>Chairperson, ICSI Varanasi Chapter</b><span>2023–24, after two terms on its Management Committee</span></li>
+        <li><b>ICSI faculty</b><span>2014–2018, plus guest lectures at MBA colleges and ICAI</span></li>
+        <li><b>Languages</b><span>English and Hindi</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ B. Practice ============ -->
+  <section class="sheet" id="practice" style="--c:var(--t-practice)" aria-labelledby="practice-title">
+    <div class="sheet-head">
+      <div><h2 id="practice-title">What she takes off your desk</h2><p>Four kinds of work a growing group hands to its company secretary.</p></div>
+      <div class="ref"><b>Divider B</b>Practice</div>
+    </div>
+    <div class="notes">
+      <article class="card">
+        <h3>Corporate secretarial</h3>
+        <p>Board, committee, EGM and AGM meetings from notice to minutes, every ROC filing on time, statutory registers and annual reports for a group of companies.</p>
+        <ul class="chips"><li>Companies Act, 2013</li><li>MGT-7, AOC-4, DIR-12</li><li>Rights issues</li></ul>
+      </article>
+      <article class="card">
+        <h3>FEMA &amp; cross-border</h3>
+        <p>APR, FLA and LEI filings and governance for foreign subsidiaries in the Netherlands, the UK, Germany and Dubai, including allotments and preference shares.</p>
+        <ul class="chips"><li>FEMA, RBI, ECB</li><li>ODI</li><li>Step-down subsidiaries</li></ul>
+      </article>
+      <article class="card">
+        <h3>Contracts &amp; litigation</h3>
+        <p>250+ agreements drafted and vetted, an agreement vault with renewal tracking, legal notices, and external counsel managed for NCLT and NCLAT matters.</p>
+        <ul class="chips"><li>NDAs, MSAs</li><li>NCLT, NCLAT</li><li>DPDPA 2023</li><li>POSH</li></ul>
+      </article>
+      <article class="card">
+        <h3>Capital &amp; banking</h3>
+        <p>Private placements, due diligence with investors' advisers, and bank facility documents reviewed for clauses that put the company at risk.</p>
+        <ul class="chips"><li>₹144 Cr placement</li><li>₹175 Cr facilities</li><li>Credit ratings</li></ul>
+      </article>
+    </div>
+    <div class="ways">
+      <h3 class="block-title">How she works</h3>
+      <ul><li>Team leadership</li><li>Board advisory</li><li>Stakeholder &amp; auditor coordination</li><li>Training &amp; awareness</li><li>Deadline-driven compliance calendars</li><li>English &amp; Hindi drafting</li></ul>
+    </div>
+  </section>
+
+  <!-- ============ C. Skill set ============ -->
+  <section class="sheet" id="skills" style="--c:var(--t-skills)" aria-labelledby="skills-title">
+    <div class="sheet-head">
+      <div><h2 id="skills-title">Every agreement, every filing, every forum</h2><p>Company law, contracts and cross-border compliance under one desk: the agreements she drafts and vets, the transactions she runs and the regulators she answers to.</p></div>
+      <div class="ref"><b>Divider C</b>Skill set</div>
+    </div>
+    <div class="skills-bar">
+      <div class="tally"><div><b>7</b><span>Practice areas</span></div><div><b>113</b><span>Skills listed</span></div><div><b>250+</b><span>Agreements vetted</span></div></div>
+      <label class="search"><span class="sr-only">Search skills</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg><input type="search" id="skill-q" placeholder="Search a skill: NDA, SPA, FEMA" autocomplete="off"></label>
+    </div>
+    <p class="empty" id="skill-empty" aria-live="polite">No skill matches that search. Email Sonali to ask about it.</p>
+    <div class="groups" id="groups">
+      <div class="group">
+        <h3>Commercial contracts: drafting, vetting &amp; negotiation <span>250+ agreements across three groups</span></h3>
+        <p>Agreements drafted from scratch or vetted line by line, with the risk clauses negotiated: indemnity, limitation of liability, termination, governing law and dispute resolution.</p>
+        <ul><li>Vendor agreements</li><li>Supplier &amp; purchase agreements</li><li>Master service agreements (MSA)</li><li>Service level agreements (SLA)</li><li>Statements of work (SOW)</li><li>Non-disclosure &amp; confidentiality agreements (NDA)</li><li>Software &amp; application licence agreements</li><li>SaaS &amp; IT services agreements</li><li>Technology &amp; IP licence agreements</li><li>Consultancy agreements</li><li>Manpower &amp; outsourcing agreements</li><li>Job work &amp; contract manufacturing</li><li>Distribution &amp; dealership agreements</li><li>Agency &amp; channel partner agreements</li><li>Logistics &amp; transportation agreements</li><li>Warehousing agreements</li><li>Lease, rent &amp; leave-and-licence</li><li>AMC &amp; facility management</li><li>Marketing &amp; sponsorship agreements</li><li>Employment, non-compete &amp; non-solicit</li><li>MoUs, LOIs &amp; term sheets</li><li>Settlement &amp; release agreements</li><li>Indemnity &amp; guarantee deeds</li><li>Powers of attorney &amp; authorisations</li><li>Stamp duty &amp; execution</li><li>Agreement vault &amp; renewal tracking</li><li>Contract templates &amp; clause libraries</li></ul>
+      </div>
+      <div class="group">
+        <h3>Company law &amp; secretarial <span>Companies Act, 2013</span></h3>
+        <ul><li>Companies Act, 2013</li><li>Secretarial Standards SS-1 &amp; SS-2</li><li>Board &amp; committee meetings</li><li>AGM, EGM &amp; postal ballot</li><li>Notices, agendas &amp; minutes</li><li>Statutory registers</li><li>ROC / MCA filings</li><li>MGT-7, AOC-4, ADT-1</li><li>DIR-12, DIR-3 KYC</li><li>CHG-1, CHG-4, MGT-14</li><li>DPT-3, MSME Form I</li><li>PAS-3, PAS-6, BEN-2</li><li>Significant beneficial ownership</li><li>Directors' &amp; annual reports</li><li>Related party transactions</li><li>CSR compliance</li><li>Secretarial audit (MR-3)</li><li>Group &amp; subsidiary governance</li></ul>
+      </div>
+      <div class="group">
+        <h3>Corporate transactions &amp; ownership agreements <span>Investment, acquisition and shareholding</span></h3>
+        <p>The documents that change who owns a company, from term sheet and due diligence to allotment, filings and the new directors' induction.</p>
+        <ul><li>Share purchase agreements (SPA)</li><li>Share subscription agreements (SSA)</li><li>Shareholders' agreements (SHA)</li><li>Joint venture agreements</li><li>Investment agreements</li><li>Acquisition &amp; M&amp;A documentation</li><li>Business transfer &amp; slump sale (BTA)</li><li>Asset purchase agreements</li><li>Share transfer deeds (SH-4)</li><li>Deeds of adherence</li><li>Escrow agreements</li><li>Promoter &amp; founder agreements</li><li>Legal due diligence</li><li>Conditions precedent &amp; closing</li><li>Reps, warranties &amp; indemnities</li><li>Tag-along, drag-along, ROFR &amp; ROFO</li><li>Private placement</li><li>Rights issue</li><li>Preferential allotment</li><li>Preference shares</li><li>Dematerialisation &amp; ISIN</li><li>Inter-corporate loans (Sec. 185, 186)</li><li>Mergers &amp; amalgamations (Sec. 230–232)</li><li>Valuation coordination</li></ul>
+      </div>
+      <div class="group">
+        <h3>FEMA, RBI &amp; cross-border <span>Netherlands, UK, Germany, UAE</span></h3>
+        <ul><li>FEMA, 1999</li><li>RBI compliance</li><li>Overseas direct investment (ODI)</li><li>FDI reporting</li><li>FC-GPR &amp; FC-TRS</li><li>Annual performance report (APR)</li><li>FLA return</li><li>LEI registration</li><li>External commercial borrowing (ECB)</li><li>Wholly owned &amp; step-down subsidiaries</li><li>Overseas allotments</li><li>Import &amp; customs documentation</li></ul>
+      </div>
+      <div class="group">
+        <h3>Litigation &amp; disputes <span>Tribunals, notices and counsel</span></h3>
+        <ul><li>NCLT &amp; NCLAT proceedings</li><li>Legal notices &amp; replies</li><li>Arbitration &amp; conciliation</li><li>Commercial disputes</li><li>Briefing &amp; managing external counsel</li><li>Civil &amp; recovery suits</li><li>Section 138 NI Act</li><li>Insolvency &amp; Bankruptcy Code (IBC)</li><li>Compounding of offences</li><li>Replies to regulators</li><li>Land &amp; property matters</li></ul>
+      </div>
+      <div class="group">
+        <h3>Banking &amp; finance documents <span>₹175 crore of facilities reviewed</span></h3>
+        <ul><li>Working capital facilities</li><li>Sanction letters &amp; loan agreements</li><li>Hypothecation &amp; security documents</li><li>Charge creation &amp; satisfaction</li><li>Corporate guarantees</li><li>Paying agent agreements</li><li>Removal of onerous clauses</li><li>Credit rating agencies</li><li>Cost audit coordination</li></ul>
+      </div>
+      <div class="group">
+        <h3>Regulatory, data &amp; risk <span>Frameworks that hold up in audit</span></h3>
+        <ul><li>DPDPA 2023 data protection</li><li>POSH Act &amp; internal committee</li><li>Labour law compliance</li><li>Indian Contract Act, 1872</li><li>Stamp &amp; registration laws</li><li>Trademark &amp; IP</li><li>BIS certification</li><li>PLI scheme</li><li>EPR &amp; pollution control</li><li>Compliance certificates from HODs</li><li>Internal audit gap closure</li><li>Regulatory change tracking</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D. Record ============ -->
+  <section class="sheet" id="record" style="--c:var(--t-record)" aria-labelledby="record-title">
+    <div class="sheet-head">
+      <div><h2 id="record-title">Thirteen years across three manufacturing groups</h2><p>Each time the sole or senior company secretary, reporting to the CFO or MD.</p></div>
+      <div class="ref"><b>Divider D</b>Record of service</div>
+    </div>
+    <div class="record">
+      <div>
+        <article class="role">
+          <div class="when">Mar 2025 to now<small>Gurugram, reports to the CFO</small><span class="stamp now" style="--r:-4deg;font-size:.85rem">Current</span></div>
+          <div>
+            <h3>Company Secretary &amp; Legal Manager</h3>
+            <p class="org">Hero Cycles Limited</p>
+            <p>India’s largest cycle manufacturer. Secretarial for Hero Cycles and 28 group companies, with three company secretaries reporting to her.</p>
+            <ul><li>Every ROC filing on time, with zero penalties</li><li>Built the agreement vault and trained 300+ employees</li><li>Introduced a DPDPA 2023 framework across the group</li></ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Dec 2023 to Feb 2025<small>Gurugram, reports to the CFO and MD</small></div>
+          <div>
+            <h3>Company Secretary</h3>
+            <p class="org">Machino Polymers Limited</p>
+            <p>India’s largest PP compound maker, ₹1,000 crore turnover, seven group companies and a Dubai subsidiary. Sole CS and legal adviser to the board.</p>
+            <ul><li>Closed the compliance gaps raised by internal audit</li><li>Attended NCLT hearings for the company</li><li>BIS, PLI scheme, EPR and pollution control compliance</li></ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Jun 2013 to Dec 2023<small>Prayagraj, reports to the MD</small></div>
+          <div>
+            <h3>Company Secretary, Gulf Petrochem Group</h3>
+            <p class="org">Trimula Industries Limited</p>
+            <p>Sponge iron and billets from a plant at Singrauli, ₹550 crore turnover, eight group companies. Sole CS for over ten years.</p>
+            <ul><li>₹144 crore private placement to a new investor</li><li>₹150 crore coal import, run end to end</li><li>Zero adverse observations in any audit</li></ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Sep 2010 to Mar 2012<small>New Delhi</small></div>
+          <div>
+            <h3>Company Secretary trainee</h3>
+            <p class="org">Manoj Kr. Mandal &amp; Associates</p>
+            <p>Training at a practising firm while completing the CS course and an LL.B., which she finished third in her batch.</p>
+            <ul><li>ROC filings and secretarial practice</li><li>Fellow of ICSI from December 2012</li></ul>
+          </div>
+        </article>
+      </div>
+      <aside class="milestones" aria-labelledby="ms-title">
+        <h3 id="ms-title">Key milestones</h3>
+        <p>Noted on the green sheet, newest first.</p>
+        <ol>
+          <li><span class="yr">2025</span><b>Joined Hero Cycles as Company Secretary &amp; Legal Manager</b><span class="d">Stepped in to anchor the group’s secretarial and legal operations, guiding a team of three company secretaries across 28 domestic and international entities.</span></li>
+          <li><span class="yr">2024</span><b>Preference shares in a Dubai subsidiary</b><span class="d">Conducted a comprehensive review of UAE company law to validate the structure, clarified regulatory provisions with Dubai authorities, and spearheaded the allotment.</span></li>
+          <li><span class="yr">2023</span><b>Chairperson, ICSI Varanasi Chapter</b><span class="d">Organised the National ICSI Convention for 2,500+ company secretaries</span></li>
+          <li><span class="yr">2016</span><b>Statutory &amp; commercial execution of a ₹150 crore coal import</b><span class="d">Owned complete legal and operational execution from import through domestic sale, enforcing statutory compliance across trade agreements, FEMA filings and remittances, customs clearance, port handling, railway freight, transaction accounting, and buyer delivery.</span></li>
+          <li><span class="yr">2014</span><b>Spearheaded ₹144 crore private placement &amp; new partnership</b><span class="d">Led the legal and compliance due diligence coordinated with EY and Diwan Ji Desai for a new partnership taking a 50% equity stake in Trimula Industries, steering transaction documentation, regulatory filings, share allotment, and post-share allotment formalities through to closure.</span></li>
+          <li><span class="yr">2012</span><b>Fellow of ICSI and LL.B.</b><span class="d">Third in her law batch; trained at Manoj Kr. Mandal &amp; Associates, New Delhi</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ E. Matters ============ -->
+  <section class="sheet" id="matters" style="--c:var(--t-matters)" aria-labelledby="matters-title">
+    <div class="sheet-head">
+      <div><h2 id="matters-title">Selected work</h2><p>Four matters, each placed on file as an exhibit.</p></div>
+      <div class="ref"><b>Divider E</b>Matters</div>
+    </div>
+    <div class="exhibits">
+      <article class="exhibit"><span class="tagx">Exhibit A</span><div class="amt">₹144 Cr</div><h3>Bringing in a 50% investor</h3><p>Due diligence, documents and placements, inducting the investor’s directors.</p><small>Trimula Industries, 2014</small></article>
+      <article class="exhibit"><span class="tagx">Exhibit B</span><div class="amt">₹150 Cr</div><h3>A bulk coal import, port to buyer</h3><p>Legal and FEMA papers, customs, rail indents, freight and sale.</p><small>Trimula Industries, 2016</small></article>
+      <article class="exhibit"><span class="tagx">Exhibit C</span><div class="amt">Dubai</div><h3>Preference shares, not just equity</h3><p>She took officials through their own company law and the subscription went through.</p><small>Machino Polymers, 2024</small></article>
+      <article class="exhibit"><span class="tagx">Exhibit D</span><div class="amt">₹175 Cr</div><h3>Risky bank clauses removed</h3><p>SBI working capital and ICICI paying agent facilities, renegotiated.</p><small>Hero Cycles, 2025</small></article>
+    </div>
+  </section>
+
+  <!-- ============ F. Contact ============ -->
+  <section class="sheet" id="contact" style="--c:var(--t-contact)" aria-labelledby="contact-title">
+    <div class="sheet-head">
+      <div><h2 id="contact-title">Send it to her desk</h2><p>Fellow Company Secretary and Legal Manager, open to senior company secretarial and legal roles in Gurugram and Delhi NCR.</p></div>
+      <div class="ref"><b>Divider F</b>Contact</div>
+    </div>
+    <div class="contact">
+      <div>
+        <div class="index-card">
+          <h3>Sonali Gupta, FCS, LL.B.</h3>
+          <dl>
+            <dt>Based in</dt><dd>Gurugram, Haryana</dd>
+            <dt>Email</dt><dd><a href="mailto:sonali_gupta22@ymail.com">sonali_gupta22@ymail.com</a><button class="copy" id="copy" type="button">Copy</button></dd>
+            <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sonaligupta-677081153" rel="noopener">sonaligupta-677081153</a></dd>
+            <dt>Membership</dt><dd>ICSI F9771</dd>
+          </dl>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a>
+          <a class="btn line" href="../assets/sonali-gupta-cv.pdf" download="Sonali-Gupta-CV.pdf">Download CV</a>
+          <a class="btn line" href="https://www.linkedin.com/in/sonaligupta-677081153" rel="noopener">LinkedIn</a>
+        </div>
+        <span class="stamp round">Nil adverse<br>observations<small>every audit</small></span>
+      </div>
+      <figure class="portrait">
+        <img src="../assets/sonali-gupta-portrait.jpg" alt="Portrait of Sonali Gupta" width="600" height="800" loading="lazy">
+        <figcaption>Sonali Gupta, FCS, LL.B.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <span>© 2026 Sonali Gupta, Company Secretary, Gurugram</span>
+  <a href="../">See the standard portfolio</a>
+</footer>
+
+<script>
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* cover: tape off, cover opens, once */
+  const wrap = document.getElementById('cover-wrap');
+  if (wrap && !reduce) {
+    const open = () => { wrap.classList.add('opening'); setTimeout(() => wrap.remove(), 2000); };
+    wrap.addEventListener('click', open);
+    addEventListener('keydown', open, { once: true });
+    setTimeout(open, 650);
+  } else if (wrap) wrap.remove();
+
+  /* tabs */
+  const list = document.getElementById('tabs');
+  const tabs = [...list.querySelectorAll('.tab')];
+  const panels = tabs.map(t => document.querySelector(t.getAttribute('href')));
+  list.setAttribute('role', 'tablist');
+  list.querySelectorAll('li').forEach(li => li.setAttribute('role', 'presentation'));
+  tabs.forEach((t, i) => {
+    const id = panels[i].id;
+    t.id = 'tab-' + id; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', id);
+    panels[i].setAttribute('role', 'tabpanel'); panels[i].setAttribute('aria-labelledby', t.id); panels[i].tabIndex = 0;
+  });
+  const select = (i, focus, push) => {
+    tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+    if (focus) tabs[i].focus();
+    if (push) history.replaceState(null, '', '#' + panels[i].id);
+    list.scrollLeft = tabs[i].parentElement.offsetLeft - 16;
+  };
+  const fromHash = () => { const i = panels.findIndex(p => '#' + p.id === location.hash); return i < 0 ? 0 : i; };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', e => {
+      e.preventDefault(); select(i, false, true);
+      const top = list.getBoundingClientRect().top + scrollY - 12;
+      if (scrollY > top) scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    t.addEventListener('keydown', e => {
+      const k = e.key; let n = null;
+      if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(n, true, true); }
+    });
+  });
+  addEventListener('hashchange', () => select(fromHash(), false, false));
+  select(fromHash(), false, false);
+  if (location.hash) scrollTo(0, 0);
+
+  /* skill search */
+  const q = document.getElementById('skill-q'), box = document.getElementById('skills');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(); let hits = 0;
+    box.classList.toggle('filtering', !!v);
+    box.querySelectorAll('.group').forEach(g => {
+      let n = 0;
+      g.querySelectorAll('li').forEach(li => { const h = !!v && li.textContent.toLowerCase().includes(v); li.classList.toggle('hit', h); n += h; });
+      g.classList.toggle('miss', !!v && !n); hits += n;
+    });
+    box.classList.toggle('none', !!v && !hits);
+  });
+
+  /* copy email */
+  const c = document.getElementById('copy');
+  c.addEventListener('click', () => navigator.clipboard.writeText('sonali_gupta22@ymail.com').then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1800); }));
+})();
+</script>
+</body>
+</html>
