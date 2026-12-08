@@ -91,7 +91,8 @@
   .nav-links a::after, .nav-right > a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--ease); }
   .nav-links a:hover::after, .nav-links a.active::after, .nav-right > a:not(.btn):hover::after { transform: scaleX(1); transform-origin: 0 50%; }
   .mark { font-family: var(--serif); font-size: 1.9rem; letter-spacing: -.02em; line-height: 1; }
-  .mark img { display: block; height: 44px; width: auto; }
+  .mark img { display: block; height: 48px; width: auto; }
+  @media (max-width: 560px) { .mark img { height: 36px; } }
   .mark .logo-l, .nav.scrolled .mark .logo-d { display: none; }
   .nav.scrolled .mark .logo-l { display: block; }
   .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 1.5rem; font-weight: 500; }
@@ -464,7 +465,7 @@
       <a href="#credentials">Credentials</a>
       <a href="#career">Career</a>
     </nav>
-    <a class="mark" href="#top" aria-label="Sonali Gupta, back to top"><img class="logo-d" src="/assets/sg-logo-dark.png" alt="" width="46" height="44"><img class="logo-l" src="/assets/sg-logo-light.png" alt="" width="48" height="44"></a>
+    <a class="mark" href="#top" aria-label="Sonali Gupta, back to top"><img class="logo-d" src="/assets/sg-logo-full-dark.png" alt="" width="198" height="48"><img class="logo-l" src="/assets/sg-logo-full-light.png" alt="" width="211" height="48"></a>
     <div class="nav-right">
       <a href="#contact">Contact</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg class="i"><use href="#i-menu"/></svg></button>
@@ -475,7 +476,7 @@
 
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="sheet-top">
-    <span class="mark"><img class="logo-d" src="/assets/sg-logo-dark.png" alt="" width="46" height="44"></span>
+    <span class="mark"><img class="logo-d" src="/assets/sg-logo-full-dark.png" alt="" width="198" height="48"></span>
     <button class="burger" id="close" type="button" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <nav aria-label="Menu">
