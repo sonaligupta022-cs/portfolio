@@ -345,6 +345,10 @@
   .foot figure { margin: 0; width: 240px; }
   .foot figure img { width: 100%; border-radius: 16px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; }
   .foot figcaption { margin-top: .7rem; color: rgba(255,255,255,.6); font-size: .85rem; }
+  .foot-links { margin-top: 4rem; display: flex; flex-wrap: wrap; gap: .6rem 2rem; font-weight: 500; }
+  .foot-links a { color: rgba(255,255,255,.8); }
+  .foot-links a:hover { color: var(--mint); }
+  .foot-links + .bar { margin-top: 1.6rem; }
   .bar { margin-top: 4.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: rgba(255,255,255,.55); font-size: .9rem; }
 
   /* ============ Motion ============ */
@@ -802,6 +806,7 @@
         <figcaption>Sonali Gupta, FCS, LL.B.</figcaption>
       </figure>
     </div>
+    <nav class="foot-links" aria-label="Pages"><a href="/services/">Services</a><a href="/skills/">Skills</a><a href="/credentials/">Credentials</a><a href="/career/">Career</a><a href="/contact/">Contact</a></nav>
     <div class="bar"><span>© 2026 Sonali Gupta</span><span>Company Secretary, Gurugram</span></div>
   </div>
 </footer>
