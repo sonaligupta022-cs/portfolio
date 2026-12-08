@@ -1,12 +1,12 @@
 {
-  "name": "Sonali Gupta, FCS",
+  "name": "Sonali Gupta",
   "short_name": "Sonali Gupta",
   "start_url": "/",
   "icons": [
-    {"src": "/assets/sonaligupta-icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/assets/sonaligupta-icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "/assets/sonaligupta-app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/sonaligupta-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ],
   "theme_color": "#05142B",
-  "background_color": "#05142B",
+  "background_color": "#FFFFFF",
   "display": "standalone"
 }
