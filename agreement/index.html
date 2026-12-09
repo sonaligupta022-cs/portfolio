@@ -290,7 +290,7 @@
       <li><a href="#c8"><span>8</span>Notices</a></li>
     </ol>
     <div class="acts">
-      <a class="btn solid" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a>
+      <a class="btn solid" href="/contact/" data-contact-form>Email Sonali</a>
     </div>
   </aside>
 
@@ -548,13 +548,13 @@
             <h2 class="cl" id="c8-h">Notices</h2>
             <p class="tx">Any notice, offer or enquiry for the Company Secretary may be sent to:</p>
             <dl class="notices">
-              <dt>Email</dt><dd><a href="mailto:sonali_gupta22@ymail.com">sonali_gupta22@ymail.com</a><button class="copy" id="copy" type="button">Copy</button></dd>
+              <dt>Message</dt><dd><a href="/contact/" data-contact-form>Send a message</a></dd>
               <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/cssonaligupta/" rel="noopener">CS Sonali Gupta</a></dd>
               <dt>Based in</dt><dd>Gurugram, Haryana</dd>
               <dt>Open to</dt><dd>Senior CS and legal roles, Delhi NCR</dd>
             </dl>
             <div class="acts-row">
-              <a class="btn solid" href="mailto:sonali_gupta22@ymail.com">Email Sonali</a>
+              <a class="btn solid" href="/contact/" data-contact-form>Email Sonali</a>
               <a class="btn" href="https://www.linkedin.com/in/cssonaligupta/" rel="noopener">View LinkedIn</a>
             </div>
 
@@ -593,11 +593,6 @@
     sch.classList.toggle('none', !!v && !hits);
   });
 
-  // copy email
-  var c = document.getElementById('copy');
-  c.addEventListener('click', function () {
-    navigator.clipboard.writeText('sonali_gupta22@ymail.com').then(function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); });
-  });
 
   // close mobile index after choosing
   document.querySelectorAll('.mob ol a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });

@@ -1,10 +1,8 @@
-/* "Email Sonali" contact form, sent through EmailJS.
-   Until EMAILJS_PUBLIC_KEY is filled in, the buttons keep their plain mailto: behaviour. */
+/* "Email Sonali" contact form, sent through EmailJS. Links marked data-contact-form open it. */
 (function () {
   var EMAILJS_SERVICE_ID = 'service_ilu1rc3';
   var EMAILJS_TEMPLATE_ID = 'template_a7zmplq';
   var EMAILJS_PUBLIC_KEY = 'Gsy3abI1EwWKJGTE8'; // EmailJS dashboard > Account > General > Public Key
-  var FALLBACK_EMAIL = 'sonali_gupta22@ymail.com';
 
   if (!EMAILJS_PUBLIC_KEY) return;
 
@@ -66,7 +64,7 @@
   var opener = null;
 
   function open(e) {
-    if (typeof dlg.showModal !== 'function') return; // very old browser: let mailto: work
+    if (typeof dlg.showModal !== 'function') return; // very old browser: follow the link to /contact/
     e.preventDefault();
     opener = e.currentTarget;
     dlg.classList.remove('sent');
@@ -114,14 +112,12 @@
       dlg.querySelector('.cf-close').focus();
     }).catch(function () {
       msg.className = 'cf-msg err';
-      msg.innerHTML = 'Sorry, the message could not be sent. Please email <a href="mailto:' + FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + '</a> directly.';
+      msg.innerHTML = 'Sorry, the message could not be sent. Please try again in a moment, or message Sonali on <a href="https://www.linkedin.com/in/cssonaligupta/" rel="noopener" target="_blank">LinkedIn</a>.';
     }).then(function () {
       go.disabled = false; go.textContent = 'Send message';
     });
   });
 
-  // Every "Email Sonali" button opens the form; plain email-address links stay as mailto:.
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    if (/Email Sonali/i.test(a.textContent) || a.hasAttribute('data-contact-form')) a.addEventListener('click', open);
-  });
+  // Every contact link opens the form; without JavaScript they go to /contact/.
+  document.querySelectorAll('a[data-contact-form]').forEach(function (a) { a.addEventListener('click', open); });
 })();
