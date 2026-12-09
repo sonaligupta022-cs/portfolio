@@ -63,10 +63,10 @@
   var form = dlg.querySelector('form'), msg = dlg.querySelector('.cf-msg'), go = dlg.querySelector('.cf-go[type=submit]');
   var opener = null;
 
-  function open(e) {
+  function open(e, el) {
     if (typeof dlg.showModal !== 'function') return; // very old browser: follow the link to /contact/
-    e.preventDefault();
-    opener = e.currentTarget;
+    if (e) e.preventDefault();
+    opener = e ? e.currentTarget : el;
     dlg.classList.remove('sent');
     msg.textContent = ''; msg.className = 'cf-msg';
     dlg.showModal();
@@ -120,4 +120,8 @@
 
   // Every contact link opens the form; without JavaScript they go to /contact/.
   document.querySelectorAll('a[data-contact-form]').forEach(function (a) { a.addEventListener('click', open); });
+
+  // On the contact page the form pops up straight away.
+  var auto = document.querySelector('[data-contact-autoopen]');
+  if (auto) setTimeout(function () { open(null, auto); }, 400);
 })();
