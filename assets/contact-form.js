@@ -3,7 +3,7 @@
 (function () {
   var EMAILJS_SERVICE_ID = 'service_ilu1rc3';
   var EMAILJS_TEMPLATE_ID = 'template_a7zmplq';
-  var EMAILJS_PUBLIC_KEY = ''; // EmailJS dashboard > Account > General > Public Key
+  var EMAILJS_PUBLIC_KEY = 'Gsy3abI1EwWKJGTE8'; // EmailJS dashboard > Account > General > Public Key
   var FALLBACK_EMAIL = 'sonali_gupta22@ymail.com';
 
   if (!EMAILJS_PUBLIC_KEY) return;
