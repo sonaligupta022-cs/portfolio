@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year Wheel: Sonali Gupta, FCS</title><meta name="robots" content="noindex"><meta name="theme-color" content="#C3CDD4"><link rel="icon" href="assets/favicon-32x32.png">
+<style>
+@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 300 900; font-stretch: 75% 125%; font-display: swap; src: url(assets/fonts/mona-n-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 300 900; font-stretch: 75% 125%; font-display: swap; src: url(assets/fonts/mona-n-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body,h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}img,svg{display:block;max-width:100%}img{height:auto}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}section{scroll-margin-top:24px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--steel:#C3CDD4;--ink:#17232B;--chrome:#F3F6F8;--enamel:#D63F17;--enamel-d:#B5320F;--rbi:#1D4F9E;--dim:#45545E;--pad:clamp(20px,4.4vw,72px)}
+body{background:var(--steel);color:var(--ink);font:400 1.0625rem/1.55 "Mona Sans",Arial,sans-serif;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--rbi);outline-offset:3px}
+h1,h2{font-stretch:118%;font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(2rem,4.4vw,4rem);max-width:17ch}
+h3{font-size:1.3rem;font-weight:650;line-height:1.25;letter-spacing:-.012em}
+.btn{display:inline-block;background:var(--enamel);color:#fff;text-decoration:none;font-weight:650;padding:.8rem 1.35rem;border-radius:4px;white-space:nowrap}
+.btn:hover{background:var(--enamel-d)}
+.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:2rem;padding:22px var(--pad)}
+.top .name{white-space:nowrap;font-weight:750;font-stretch:112%;text-decoration:none;font-size:1.1rem;letter-spacing:-.01em}
+.links{display:flex;gap:1.7rem}.links a{text-decoration:none;font-weight:550;font-size:.98rem}.links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#menu{display:none}.top .btn{margin-left:auto}
+/* hero */
+.hero{position:relative;height:max(100svh,800px);max-height:1000px;overflow:hidden;--d:min(64vw,104svh,1040px)}
+.wheel{position:absolute;width:var(--d);height:var(--d);top:50%;right:calc(var(--d)*-.07);transform:translateY(-50%)}
+.wheel svg{width:100%;height:100%;overflow:visible}
+#rot{transition:transform 1.5s cubic-bezier(.2,.85,.25,1)}
+.spoke{cursor:pointer}.spoke line{transition:stroke-width .3s}.spoke.on .arm{stroke-width:6}
+.spoke text{font-size:19px;font-weight:700;font-stretch:88%}.spoke.on text{font-size:23px}
+.say,.read{position:absolute;left:var(--pad);width:min(540px,calc(100vw - var(--d)*.93 - var(--pad) - 34px))}
+.say{bottom:calc(50% + 24px)}.read{top:calc(50% + 26px)}
+h1{font-size:clamp(2.5rem,min(4.7vw,7.4svh),4.8rem)}
+.say p{margin-top:1.1rem;max-width:40ch;font-size:1.1rem;line-height:1.5}
+.ptr{position:absolute;top:50%;left:var(--pad);right:calc(var(--d)*.93 - 6px);height:3px;margin-top:-1.5px;background:var(--enamel)}
+.ptr::after{content:"";position:absolute;right:-2px;top:-7.5px;border:9px solid transparent;border-left:14px solid var(--enamel);border-right:0}
+.read .when{font-size:clamp(1.9rem,3.2vw,2.9rem);font-weight:700;font-stretch:80%;letter-spacing:-.02em;line-height:1.05}
+.read .when span{color:var(--enamel-d)}
+.read h2{font-size:1.2rem;font-stretch:100%;letter-spacing:-.01em;line-height:1.3;margin-top:.55rem;max-width:none}
+.read .what{max-width:44ch;margin-top:.25rem;min-height:3.1em}
+.steps{display:flex;gap:.6rem;margin-top:1rem}.steps button{border:2px solid var(--ink);background:none;border-radius:4px;padding:.55rem .95rem;font-weight:650}.steps button:hover{background:var(--ink);color:#fff}
+.note{font-size:.86rem;color:var(--dim);margin-top:.9rem;max-width:54ch;line-height:1.45}
+/* bands */
+.band{padding:clamp(72px,9vw,136px) var(--pad)}
+.white{background:var(--chrome)}
+.record p{font-stretch:108%;font-weight:500;font-size:clamp(1.5rem,3.1vw,2.75rem);line-height:1.24;letter-spacing:-.025em;max-width:30ch}
+.record{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.record .me{font-size:1.06rem;line-height:1.6;letter-spacing:0;font-stretch:100%;font-weight:400;max-width:46ch}.record .me+.me{margin-top:1rem}
+.jobs{margin-top:clamp(36px,5vw,72px);display:grid;gap:clamp(34px,4.4vw,60px)}
+.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 4vw;align-items:start}
+.job b{font-size:clamp(2.5rem,6.6vw,6rem);font-stretch:122%;font-weight:750;letter-spacing:-.055em;line-height:.84;white-space:nowrap}
+.job p{max-width:58ch;margin-top:.45rem}.job small{display:block;margin-top:.6rem;font-size:.95rem;color:var(--dim)}
+/* career */
+.career{background:var(--ink);color:#E9EEF1}
+.career>p{margin-top:1rem;color:#B9C6CE;max-width:56ch}
+.gantt{--y:calc(100%/17);margin-top:56px;position:relative}
+.axis{position:relative;height:30px;font-stretch:80%;font-weight:600;font-size:.95rem;color:#B9C6CE}.axis span{position:absolute;left:calc(var(--y)*var(--a))}
+.post{position:relative;padding-bottom:40px}
+.bar{height:46px;margin-left:calc(var(--y)*var(--a));width:calc(var(--y)*var(--w));background:var(--steel);border-radius:3px}
+.post.now .bar{background:var(--enamel)}
+.post .txt{margin-top:14px;display:grid;grid-template-columns:1fr 1.25fr;gap:.6rem 3vw;width:min(100%,900px)}
+.post.r .txt{margin-left:auto}
+.post h3 small{display:block;font-size:1rem;font-weight:450;color:#B9C6CE;margin-top:.3rem;letter-spacing:0;line-height:1.45}
+.post li+li{margin-top:.3rem}
+/* services */
+.svc{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(34px,4vw,56px) clamp(24px,3vw,48px)}
+.svc li{grid-column:span 2;border-top:6px solid var(--ink);padding-top:1rem}.svc li:nth-child(n+4){grid-column:span 3}
+.svc p{margin-top:.5rem;max-width:52ch}
+.svc .f{color:var(--dim);font-size:.96rem}
+/* skills */
+.sk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 6vw;align-items:start}
+.sk .l p{margin:1rem 0 1.6rem;max-width:42ch}
+.find span{display:block;font-weight:650;margin-bottom:.4rem}.find input{width:100%;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:.8rem .9rem}
+.find input::placeholder{color:#5c6b75}
+.area summary{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:650;font-size:1.22rem;letter-spacing:-.012em;border-bottom:2px solid var(--ink)}
+.area summary:hover .t{color:var(--enamel-d)}.area .n{font-stretch:80%}
+.in{padding:1rem 0 1.8rem}.in p{color:var(--dim);margin-bottom:.7rem}.in ul{columns:2;column-gap:2rem}.in li{break-inside:avoid;padding:.2rem 0;font-size:1rem}
+.none{margin-top:1rem}
+/* creds */
+.cred{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px 7vw;align-items:center}
+.cred ul{margin-top:2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 2.4rem}.cred li p{color:var(--dim);margin-top:.2rem}
+.cred img{width:100%;border-radius:50%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border:14px solid var(--ink);outline:8px solid #fff;outline-offset:-22px}
+.end{background:var(--enamel);color:#fff}.end h2{max-width:20ch}.end p{margin:1.2rem 0 2rem;max-width:50ch;font-size:1.12rem}
+.end .btn{background:#fff;color:var(--ink);margin-right:1.2rem}.end .btn:hover{background:var(--ink);color:#fff}.end :focus-visible{outline-color:#fff}
+.foot{background:var(--enamel);color:#fff;padding:0 var(--pad) 28px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+dialog.cf-dlg{background:var(--chrome);border-radius:6px;font-family:"Mona Sans",Arial,sans-serif;color:var(--ink)}dialog.cf-dlg::backdrop{background:rgba(23,35,43,.7)}
+dialog .cf-f input,dialog .cf-f textarea{border-radius:4px;border-color:#7b8a94}dialog .cf-x{background:var(--steel)}dialog.cf-dlg input:focus,dialog.cf-dlg textarea:focus{outline-color:var(--rbi);border-color:var(--rbi)}dialog .cf-go{border-radius:4px;background:var(--enamel)}dialog .cf-go:hover{background:var(--enamel-d)}
+@media(max-width:1200px){.links{gap:1rem;font-size:.93rem}.top{gap:1.3rem}.say p{font-size:1rem}.read .when{font-size:1.75rem}.note{font-size:.8rem}}
+@media(max-width:860px){
+#menu{display:block;margin-left:auto;background:none;border:0;font-weight:650;padding:.6rem 0}.top .btn{margin-left:0;padding:.6rem 1rem}.top{gap:1rem;padding-block:14px}
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);color:#fff;flex-direction:column;gap:0;padding:10px var(--pad) 20px}.links.show{display:flex}.links a{padding:.75rem 0;font-size:1.25rem}
+.hero{height:auto;max-height:none;padding:96px var(--pad) 0;--d:min(128vw,720px)}
+.say,.read{position:static;width:auto}h1{font-size:clamp(2.4rem,11.6vw,4.4rem)}.read{margin-top:2rem;border-top:3px solid var(--enamel);padding-top:1.1rem}.note{margin-bottom:0}
+.ptr{display:none}.wheel{position:relative;top:0;right:auto;left:50%;transform:translateX(-50%);margin-top:34px;margin-bottom:calc(var(--d)*-.2)}
+.wheel::before{content:"";position:absolute;left:50%;top:-20px;margin-left:-10px;border:10px solid transparent;border-top:16px solid var(--enamel);border-bottom:0}
+.record,.sk,.cred,.job,.post .txt{grid-template-columns:1fr}.svc li,.svc li:nth-child(n+4){grid-column:1/-1}.cred ul{grid-template-columns:1fr}.job b{font-size:clamp(3rem,15vw,5rem)}
+.cred img{max-width:340px}}
+@media(max-width:520px){.top .name span{display:none}.in ul{columns:1}.axis span:nth-child(even){display:none}}
+</style></head><body>
+<header class="top"><a class="name" href="#top">Sonali Gupta<span>, FCS</span></a>
+<nav class="links" id="links" aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a></nav>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button><a class="btn" href="https://sonaligupta.com/contact/" data-contact-form>Email Sonali</a></header>
+<main id="top">
+<section class="hero" aria-label="Introduction and filing year">
+<div class="say"><h1>Compliance without surprises</h1><p>Sonali Gupta is a company secretary and legal manager in Gurugram. She keeps Indian manufacturing groups filed on time, their contracts sound and their boards on schedule.</p></div>
+<div class="ptr" aria-hidden="true"></div>
+<div class="read"><div aria-live="polite"><p class="when" id="when"></p><h2 id="form"></h2><p class="what" id="what"></p></div>
+<div class="steps"><button type="button" id="prev">Earlier</button><button type="button" id="next">Next due date</button></div>
+<p class="note">For a company with a March year-end and its AGM on 30 September. Extensions not shown. Red spokes go to the MCA, blue to the RBI. The white marker is today.</p></div>
+<div class="wheel"><svg viewBox="-500 -500 1000 1000" role="img" aria-label="The filing year drawn as a wheel. Each coloured spoke is a statutory due date."><defs><clipPath id="hub"><path d="M-188-300H188V0A188 188 0 0 1-188 0Z"/></clipPath></defs>
+<circle r="488" fill="none" stroke="#17232B" stroke-width="20"/><circle r="448" fill="none" stroke="#F3F6F8" stroke-width="58"/>
+<g id="rot"></g><circle r="194" fill="#F3F6F8" stroke="#17232B" stroke-width="10"/><image href="assets/sonali-half.webp" x="-196" y="-232" width="392" height="575" clip-path="url(#hub)"/></svg></div>
+</section>
+<section class="band white record" aria-label="Record"><p>Thirteen years in practice, 28 group companies, more than 250 agreements vetted. No regulatory penalties, and no adverse finding in any secretarial audit.</p>
+<div><p class="me">For thirteen years I have run the secretarial and legal function for manufacturing groups in steel, polymers and bicycles. Today that means Hero Cycles and 28 group companies, including subsidiaries in the Netherlands, the UK and Germany. I lead a team of three company secretaries.</p><p class="me">My work is the quiet kind: filings made before they are due, board papers that are ready when directors need them, and contracts that do not come back to bite.</p></div></section>
+<section class="band white" id="work" style="padding-top:0"><h2>Selected work</h2><div class="jobs">
+<article class="job"><b>₹175 Cr</b><div><h3>Bank facilities, minus the risky clauses</h3><p>Reviewed SBI’s ₹150 crore working capital and ICICI’s ₹25 crore paying agent facility documents and negotiated out the clauses that exposed the company.</p><small>Hero Cycles, 2025</small></div></article>
+<article class="job"><b>28</b><div><h3>One governance system for 28 entities</h3><p>Anchors secretarial and legal work for Hero Cycles’ domestic and overseas entities: every ROC filing on time, an agreement vault, 300+ employees trained and a DPDPA 2023 framework across the group.</p><small>Hero Cycles, 2025 to date</small></div></article>
+<article class="job"><b>Dubai</b><div><h3>Preference shares where only equity was expected</h3><p>Reviewed UAE company law to validate the structure, clarified the provisions with Dubai authorities and completed the allotment in the subsidiary.</p><small>Machino Polymers, 2024</small></div></article>
+<article class="job"><b>2,500+</b><div><h3>The National ICSI Convention, in Varanasi for the first time</h3><p>As Chapter Chairperson, brought the convention to the city for 2,500+ company secretaries, alongside seminars, college sessions and Career Education Programmes in schools.</p><small>ICSI Varanasi Chapter, 2023</small></div></article>
+<article class="job"><b>₹150 Cr</b><div><h3>A coal import, from contract to buyer</h3><p>Owned the statutory and commercial chain: trade agreements, FEMA filings and remittances, customs, port handling, rail freight, accounting and delivery to buyers.</p><small>Trimula Industries, 2016</small></div></article>
+<article class="job"><b>₹144 Cr</b><div><h3>A new 50% partner, brought in cleanly</h3><p>Ran legal and compliance due diligence with EY and Diwan Ji Desai, then the transaction documents, private placement filings, share allotment and the new directors’ induction through to closure.</p><small>Trimula Industries, 2014</small></div></article>
+</div></section>
+<section class="band career" id="career"><h2>Thirteen years across three manufacturing groups</h2><p>Each time the sole or senior company secretary, reporting to the CFO or MD. Bars are drawn to scale.</p>
+<div class="gantt"><div class="axis" aria-hidden="true"><span style="--a:0">2010</span><span style="--a:3">2013</span><span style="--a:6">2016</span><span style="--a:9">2019</span><span style="--a:12">2022</span><span style="--a:15">2025</span></div>
+<article class="post now r"><div class="bar" style="--a:15.17;--w:1.8"></div><div class="txt"><h3>Hero Cycles Limited<small>Company Secretary &amp; Legal Manager, Gurugram<br>March 2025 to now</small></h3><ul><li>Every ROC filing on time, with zero penalties</li><li>Built the agreement vault and trained 300+ employees</li><li>Introduced a DPDPA 2023 framework across the group</li></ul></div></article>
+<article class="post r"><div class="bar" style="--a:13.92;--w:1.25"></div><div class="txt"><h3>Machino Polymers Limited<small>Company Secretary, Gurugram<br>December 2023 to February 2025</small></h3><ul><li>Closed the compliance gaps raised by internal audit</li><li>Attended NCLT hearings for the company</li><li>BIS, PLI scheme, EPR and pollution control compliance</li></ul></div></article>
+<article class="post"><div class="bar" style="--a:3.42;--w:10.5"></div><div class="txt"><h3>Trimula Industries Limited<small>Company Secretary, Gulf Petrochem Group, Prayagraj<br>June 2013 to December 2023</small></h3><ul><li>₹144 crore private placement and new partnership</li><li>Statutory and commercial execution of a ₹150 crore coal import</li><li>Zero adverse observations in any audit</li></ul></div></article>
+<article class="post" style="padding-bottom:0"><div class="bar" style="--a:0;--w:3.4"></div><div class="txt"><h3>Manoj Kr. Mandal &amp; Associates<small>Company Secretary trainee, New Delhi<br>2010 to 2013</small></h3><ul><li>ROC filings and secretarial practice for 500+ client companies</li><li>Fellow of ICSI from December 2012</li></ul></div></article>
+</div></section>
+<section class="band white" id="services"><h2>What she takes off your desk</h2><ul class="svc">
+<li><h3>Corporate secretarial</h3><p>Board, committee, EGM and AGM meetings from notice to minutes, every ROC filing on time, statutory registers and annual reports for a group of companies.</p><p class="f">Companies Act 2013, MGT-7, AOC-4, DIR-12, rights issues</p></li>
+<li><h3>FEMA and cross-border</h3><p>APR, FLA and LEI filings and governance for foreign subsidiaries in the Netherlands, the UK, Germany and Dubai, including allotments and preference shares.</p><p class="f">FEMA, RBI, ECB, ODI, step-down subsidiaries</p></li>
+<li><h3>Contracts and litigation</h3><p>250+ agreements drafted and vetted, an agreement vault with renewal tracking, legal notices, and external counsel managed for NCLT and NCLAT matters.</p><p class="f">NDAs, MSAs, DPDPA 2023, POSH</p></li>
+<li><h3>Capital and banking</h3><p>Private placements, due diligence with investors’ advisers, and bank facility documents reviewed for clauses that put the company at risk.</p><p class="f">₹144 Cr placement, ₹175 Cr facilities, credit ratings</p></li>
+<li><h3>Overseas entity and ODI setup</h3><p>Foreign company incorporation, setup documentation, ODI route review and filings, and subsidiary integration under group governance.</p><p class="f">ODI route and filings, subsidiary setup, FEMA and RBI</p></li></ul></section>
+<section class="band" id="skills"><div class="sk"><div class="l"><h2>Seven practice areas</h2><p>The agreements she drafts and vets, the transactions she runs and the regulators she answers to.</p></div><div><label class="find"><span>Search 113 skills</span><input type="search" id="q" placeholder="NDA, SPA, FEMA" autocomplete="off"></label>
+<div class="areas" id="areas"><details class="area" open><summary><span class="t">Commercial contracts: drafting, vetting &amp; negotiation</span><span class="n">27</span></summary><div class="in"><p>250+ agreements across three groups</p><ul><li>Vendor agreements</li><li>Supplier &amp; purchase agreements</li><li>Master service agreements (MSA)</li><li>Service level agreements (SLA)</li><li>Statements of work (SOW)</li><li>Non-disclosure &amp; confidentiality agreements (NDA)</li><li>Software &amp; application licence agreements</li><li>SaaS &amp; IT services agreements</li><li>Technology &amp; IP licence agreements</li><li>Consultancy agreements</li><li>Manpower &amp; outsourcing agreements</li><li>Job work &amp; contract manufacturing</li><li>Distribution &amp; dealership agreements</li><li>Agency &amp; channel partner agreements</li><li>Logistics &amp; transportation agreements</li><li>Warehousing agreements</li><li>Lease, rent &amp; leave-and-licence</li><li>AMC &amp; facility management</li><li>Marketing &amp; sponsorship agreements</li><li>Employment, non-compete &amp; non-solicit</li><li>MoUs, LOIs &amp; term sheets</li><li>Settlement &amp; release agreements</li><li>Indemnity &amp; guarantee deeds</li><li>Powers of attorney &amp; authorisations</li><li>Stamp duty &amp; execution</li><li>Agreement vault &amp; renewal tracking</li><li>Contract templates &amp; clause libraries</li></ul></div></details>
+<details class="area"><summary><span class="t">Company law &amp; secretarial</span><span class="n">18</span></summary><div class="in"><p>Companies Act, 2013</p><ul><li>Companies Act, 2013</li><li>Secretarial Standards SS-1 &amp; SS-2</li><li>Board &amp; committee meetings</li><li>AGM, EGM &amp; postal ballot</li><li>Notices, agendas &amp; minutes</li><li>Statutory registers</li><li>ROC / MCA filings</li><li>MGT-7, AOC-4, ADT-1</li><li>DIR-12, DIR-3 KYC</li><li>CHG-1, CHG-4, MGT-14</li><li>DPT-3, MSME Form I</li><li>PAS-3, PAS-6, BEN-2</li><li>Significant beneficial ownership</li><li>Directors' &amp; annual reports</li><li>Related party transactions</li><li>CSR compliance</li><li>Secretarial audit (MR-3)</li><li>Group &amp; subsidiary governance</li></ul></div></details>
+<details class="area"><summary><span class="t">Corporate transactions &amp; ownership agreements</span><span class="n">24</span></summary><div class="in"><p>Investment, acquisition and shareholding</p><ul><li>Share purchase agreements (SPA)</li><li>Share subscription agreements (SSA)</li><li>Shareholders' agreements (SHA)</li><li>Joint venture agreements</li><li>Investment agreements</li><li>Acquisition &amp; M&amp;A documentation</li><li>Business transfer &amp; slump sale (BTA)</li><li>Asset purchase agreements</li><li>Share transfer deeds (SH-4)</li><li>Deeds of adherence</li><li>Escrow agreements</li><li>Promoter &amp; founder agreements</li><li>Legal due diligence</li><li>Conditions precedent &amp; closing</li><li>Reps, warranties &amp; indemnities</li><li>Tag-along, drag-along, ROFR &amp; ROFO</li><li>Private placement</li><li>Rights issue</li><li>Preferential allotment</li><li>Preference shares</li><li>Dematerialisation &amp; ISIN</li><li>Inter-corporate loans (Sec. 185, 186)</li><li>Mergers &amp; amalgamations (Sec. 230–232)</li><li>Valuation coordination</li></ul></div></details>
+<details class="area"><summary><span class="t">FEMA, RBI &amp; cross-border</span><span class="n">12</span></summary><div class="in"><p>Netherlands, UK, Germany, UAE</p><ul><li>FEMA, 1999</li><li>RBI compliance</li><li>Overseas direct investment (ODI)</li><li>FDI reporting</li><li>FC-GPR &amp; FC-TRS</li><li>Annual performance report (APR)</li><li>FLA return</li><li>LEI registration</li><li>External commercial borrowing (ECB)</li><li>Wholly owned &amp; step-down subsidiaries</li><li>Overseas allotments</li><li>Import &amp; customs documentation</li></ul></div></details>
+<details class="area"><summary><span class="t">Litigation &amp; disputes</span><span class="n">11</span></summary><div class="in"><p>Tribunals, notices and counsel</p><ul><li>NCLT &amp; NCLAT proceedings</li><li>Legal notices &amp; replies</li><li>Arbitration &amp; conciliation</li><li>Commercial disputes</li><li>Briefing &amp; managing external counsel</li><li>Civil &amp; recovery suits</li><li>Section 138 NI Act</li><li>Insolvency &amp; Bankruptcy Code (IBC)</li><li>Compounding of offences</li><li>Replies to regulators</li><li>Land &amp; property matters</li></ul></div></details>
+<details class="area"><summary><span class="t">Banking &amp; finance documents</span><span class="n">9</span></summary><div class="in"><p>₹175 crore of facilities reviewed</p><ul><li>Working capital facilities</li><li>Sanction letters &amp; loan agreements</li><li>Hypothecation &amp; security documents</li><li>Charge creation &amp; satisfaction</li><li>Corporate guarantees</li><li>Paying agent agreements</li><li>Removal of onerous clauses</li><li>Credit rating agencies</li><li>Cost audit coordination</li></ul></div></details>
+<details class="area"><summary><span class="t">Regulatory, data &amp; risk</span><span class="n">12</span></summary><div class="in"><p>Frameworks that hold up in audit</p><ul><li>DPDPA 2023 data protection</li><li>POSH Act &amp; internal committee</li><li>Labour law compliance</li><li>Indian Contract Act, 1872</li><li>Stamp &amp; registration laws</li><li>Trademark &amp; IP</li><li>BIS certification</li><li>PLI scheme</li><li>EPR &amp; pollution control</li><li>Compliance certificates from HODs</li><li>Internal audit gap closure</li><li>Regulatory change tracking</li></ul></div></details>
+</div><p class="none" id="none" role="status" hidden>Nothing matches that. <a href="https://sonaligupta.com/contact/" data-contact-form>Email Sonali</a> to ask about it.</p></div></div></section>
+<section class="band white" id="credentials"><div class="cred"><div><h2>Credentials</h2><ul>
+<li><h3>Fellow Company Secretary</h3><p>ICSI, membership no. F9771</p></li><li><h3>Bachelor of Laws</h3><p>Mahatma Gandhi Kashi Vidyapith, third in batch</p></li><li><h3>Bachelor of Commerce</h3><p>Harishchandra College, VBS Purvanchal University</p></li><li><h3>Chairperson, ICSI Varanasi Chapter</h3><p>2023–24, after two terms on its Management Committee</p></li><li><h3>ICSI faculty</h3><p>2014–2018, plus guest lectures at MBA colleges and ICAI</p></li><li><h3>Languages</h3><p>English and Hindi</p></li></ul></div>
+<img src="assets/sonali-gupta-portrait-600w.webp" alt="Portrait of Sonali Gupta" width="600" height="800"></div></section>
+<section class="band end" id="contact"><h2>Hiring a company secretary in Delhi NCR?</h2><p>Sonali is open to senior company secretarial and legal roles in Gurugram and Delhi NCR.</p><a class="btn" href="https://sonaligupta.com/contact/" data-contact-form>Email Sonali</a><a href="https://www.linkedin.com/in/cssonaligupta/" rel="noopener">LinkedIn</a></section>
+</main><footer class="foot"><span>© 2026 Sonali Gupta</span><span>Gurugram, Haryana</span></footer>
+<script>
+(function(){
+var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// [month, day, spoke label, name, what, regulator]
+var F=[[3,31,'Year-end','Financial year-end','Books close. The clock starts on the AGM, the accounts and the annual return.','c'],
+[4,30,'MSME-1','MSME Form I, October to March','Payments to micro and small suppliers outstanding beyond 45 days.','m'],
+[5,30,'PAS-6','PAS-6, half-year to March','Reconciliation of share capital, within 60 days of the half-year.','m'],
+[6,30,'DPT-3','DPT-3, return of deposits','Deposits, and loans that are not treated as deposits, at 31 March.','m'],
+[7,15,'FLA','FLA return to the RBI','Foreign liabilities and assets, for companies with FDI or overseas investment.','r'],
+[9,30,'AGM','Annual general meeting','Last day to hold it, six months from the March year-end.','c'],
+[10,15,'ADT-1','ADT-1, auditor appointment','Within 15 days of the AGM.','m'],
+[10,30,'AOC-4','AOC-4, financial statements','Within 30 days of the AGM.','m'],
+[10,31,'MSME-1','MSME Form I, April to September','Payments to micro and small suppliers outstanding beyond 45 days.','m'],
+[11,29,'MGT-7, PAS-6','MGT-7 annual return, and PAS-6','The annual return within 60 days of the AGM, and share capital for the half-year to September.','m'],
+[12,31,'APR','Annual performance report','One for each overseas entity, filed through the bank to the RBI.','r']];
+var C={m:'#C2370F',r:'#1D4F9E',c:'#17232B'},NS='http://www.w3.org/2000/svg',rot=document.getElementById('rot');
+function ang(m,d){var y=2025;return(Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/864e5/365*360}
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;(p||rot).appendChild(e);return e}
+for(var w=0;w<52;w++)el('line',{x1:0,y1:-196,x2:0,y2:-420,stroke:'#F3F6F8','stroke-width':1.6,transform:'rotate('+w*360/52+')'});
+for(var i=0;i<12;i++){el('line',{x1:0,y1:-419,x2:0,y2:-477,stroke:'#17232B','stroke-width':2.5,transform:'rotate('+ang(i+1,1)+')'});
+var g=el('g',{transform:'rotate('+(ang(i+1,15)+1)+')'});el('text',{y:-439,'text-anchor':'middle','font-size':27,'font-weight':700,fill:'#17232B',style:'font-stretch:112%'},g,M[i])}
+var S=F.map(function(f,i){var g=el('g',{'class':'spoke',transform:'rotate('+ang(f[0],f[1])+')'}),c=C[f[5]];
+el('line',{x1:0,y1:-196,x2:0,y2:-477,stroke:'transparent','stroke-width':26},g);el('line',{'class':'arm',x1:0,y1:-196,x2:0,y2:-477,stroke:c,'stroke-width':3.5},g);
+el('circle',{cy:-477,r:9,fill:c},g);var r=i===8?322:408;
+el('text',{x:0,y:0,fill:c,transform:'translate(7,'+-r+') rotate(90)',dy:i===7?31:-12},g,f[2]);
+g.addEventListener('click',function(){pick(i)});return g});
+var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var T=el('g',{transform:'rotate('+ang(now.getMonth()+1,now.getDate())+')'});el('path',{d:'M-11-500H11L0-478Z',fill:'#fff'},T);
+function due(f){var d=new Date(t0.getFullYear(),f[0]-1,f[1]);if(d<t0)d=new Date(t0.getFullYear()+1,f[0]-1,f[1]);return d}
+var first=0;F.forEach(function(f,i){if(due(f)<due(F[first]))first=i});
+var cur=0,R=0,mq=matchMedia('(max-width:860px)');
+function turn(snap){var target=(mq.matches?0:270)-ang(F[cur][0],F[cur][1]),d=((target-R)%360+540)%360-180;R+=d;rot.style.transform='rotate('+R+'deg)'}
+function pick(i){cur=(i+F.length)%F.length;S.forEach(function(s,j){s.classList.toggle('on',j===cur)});var f=F[cur],d=due(f),n=Math.round((d-t0)/864e5);
+document.getElementById('when').innerHTML=f[1]+' '+ML[f[0]-1]+' <span>'+(n===0?'today':n===1?'tomorrow':'in '+n+' days')+'</span>';
+document.getElementById('form').textContent=f[3];document.getElementById('what').textContent=f[4];turn()}
+document.getElementById('prev').onclick=function(){pick(cur-1)};document.getElementById('next').onclick=function(){pick(cur+1)};mq.addEventListener('change',function(){turn()});
+// one turn on load: start a third of the year back, settle on the next due date
+R=(mq.matches?0:270)-ang(F[first][0],F[first][1])+150;rot.style.transition='none';rot.style.transform='rotate('+R+'deg)';rot.getBoundingClientRect();rot.style.transition='';pick(first);
+})();
+</script>
+<script>
+(function(){
+var m=document.getElementById('menu'),n=document.getElementById('links');
+m.addEventListener('click',function(){var o=n.classList.toggle('show');m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('show');m.setAttribute('aria-expanded',false);m.textContent='Menu'}});
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('.area')),none=document.getElementById('none');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),any=false;
+A.forEach(function(a,i){var head=a.querySelector('summary .t').textContent.toLowerCase().indexOf(v)>-1,c=0,L=a.querySelectorAll('li');
+L.forEach(function(l){var s=!v||head||l.textContent.toLowerCase().indexOf(v)>-1;l.hidden=!s;if(s)c++});
+a.hidden=!c;a.open=v?c>0:i===0;a.querySelector('.n').textContent=c;if(c)any=true});none.hidden=any});
+})();
+</script>
+<script src="assets/contact-form.js" defer></script>
+</body></html>
