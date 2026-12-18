@@ -58,7 +58,7 @@ function scrollMotion() {
   })
 
   // selected work: rupee figures roll up when they arrive
-  document.querySelectorAll<HTMLElement>('.matter > b').forEach((b) => {
+  document.querySelectorAll<HTMLElement>('.matter b.matter-n, .matter > b').forEach((b) => {
     const m = b.textContent!.match(/^(₹?)([\d,]+)(.*)$/)
     if (!m) return
     const [, pre, num, post] = m

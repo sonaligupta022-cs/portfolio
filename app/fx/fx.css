@@ -121,7 +121,10 @@ html.lenis, html.lenis body { height: auto; }
 .matters.fx-band .matters-grid, .matters.fx-band .matter { border-color: rgba(255,255,255,.12); }
 .matters.fx-band .matter { position: relative; transition: background-color .45s ease; }
 .matters.fx-band .matter b { color: #D4B26A; text-shadow: 0 0 28px rgba(212,178,106,.25); }
-.matters.fx-band .matter h3 { color: #fff; }
+.matters.fx-band .matter h3, .matters.fx-band .matter-t { color: #fff; }
+.matters.fx-band .matter-pm { border-color: rgba(255,255,255,.28); color: #fff; }
+.matters.fx-band .matter-toggle:hover .matter-pm { border-color: #D4B26A; }
+.matters.fx-band .matter.open .matter-pm { background: #D4B26A; border-color: #D4B26A; color: #0E1B33; }
 .matters.fx-band .matter p { color: rgba(255,255,255,.72); }
 .matters.fx-band .matter small { color: rgba(255,255,255,.5); }
 .matters.fx-band .matter::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;

@@ -398,6 +398,26 @@
   .matter h3 { margin: .9rem 0 .4rem; font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
   .matter p { margin: 0; color: var(--ink-2); font-size: .95rem; }
   .matter small { display: block; margin-top: .8rem; color: var(--ink-3); font-size: .85rem; }
+  /* Selected work: number and title stay visible; the account opens on its own, one at a time. */
+  .matter h3.matter-head { margin: 0; font: inherit; letter-spacing: normal; }
+  .matter-toggle { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .2rem 1rem; width: 100%; padding: 0; margin: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .matter-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 6px; border-radius: 8px; }
+  .matter-toggle .matter-n { grid-column: 1; }
+  .matter-t { grid-column: 1; display: block; margin: .9rem 0 0; font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+  .matter-pm { grid-column: 2; grid-row: 1 / span 2; align-self: end; position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14,27,51,.25); color: var(--forest); transition: background-color .4s, border-color .4s, color .4s, transform .55s var(--ease); }
+  .matter-pm::before, .matter-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: currentColor; border-radius: 2px; transition: transform .55s var(--ease); }
+  .matter-pm::after { transform: rotate(90deg); }
+  .matter.open .matter-pm { background: var(--forest); border-color: var(--forest); color: var(--mint); transform: rotate(180deg); }
+  .matter.open .matter-pm::after { transform: rotate(0deg); }
+  .matter-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .matter.open .matter-body { grid-template-rows: 1fr; }
+  .matter-inner { overflow: hidden; min-height: 0; }
+  .matter-inner > p { margin-top: .8rem; }
+  .matter-inner > * { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .5s var(--ease); }
+  .matter.open .matter-inner > * { opacity: 1; transform: none; transition-delay: .12s; }
+  @media (prefers-reduced-motion: reduce) {
+    .matter-body, .matter-inner > *, .matter-pm, .matter-pm::before, .matter-pm::after { transition: none; }
+  }
 
   /* ============ Footer ============ */
   .footer { position: relative; isolation: isolate; color: var(--forest); padding: clamp(80px, 10vw, 120px) 0 30px; overflow: hidden;
@@ -931,6 +951,34 @@
   if (!reduce) setTimeout(() => document.querySelectorAll('.glass [data-count]').forEach(countUp), 750);
 
   /* services: expand the hovered/focused card */
+  // selected work: number and title visible, the account collapsed; one open at a time
+  const matters = [...document.querySelectorAll('.matters .matter')];
+  const setMatter = (c, on) => {
+    c.classList.toggle('open', on);
+    c.querySelector('.matter-toggle').setAttribute('aria-expanded', String(on));
+    c.querySelector('.matter-body').inert = !on;
+  };
+  matters.forEach((c, i) => {
+    const num = c.querySelector(':scope > b'), h3 = c.querySelector(':scope > h3');
+    num.classList.add('matter-n');
+    const head = document.createElement('h3'); head.className = 'matter-head';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'matter-toggle'; btn.id = 'matter-t' + i; btn.setAttribute('aria-controls', 'matter-b' + i);
+    btn.append(num);
+    btn.insertAdjacentHTML('beforeend', `<span class="matter-t">${h3.innerHTML}</span><span class="matter-pm" aria-hidden="true"></span>`);
+    head.append(btn); h3.remove();
+    const body = document.createElement('div'), inner = document.createElement('div');
+    body.className = 'matter-body'; body.id = 'matter-b' + i; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', btn.id);
+    inner.className = 'matter-inner';
+    [...c.children].forEach(el => inner.append(el));
+    body.append(inner); c.append(head, body);
+    setMatter(c, false);
+    btn.addEventListener('click', () => {
+      const opening = !c.classList.contains('open');
+      matters.forEach(x => setMatter(x, opening && x === c));
+    });
+  });
+
   // career accordion: each role collapsed by default, one open at a time
   const roles = [...document.querySelectorAll('.career .card')];
   const setRole = (c, on) => {
