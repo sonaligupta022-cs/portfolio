@@ -321,7 +321,7 @@ function magneticButtons() {
 function start() {
   injectStyles()
   // Credentials becomes a deep navy band; the aurora canvas paints over this fallback when WebGL is on.
-  document.querySelector('section.cred')?.classList.add('fx-band')
+  document.querySelectorAll('section.cred, section.matters').forEach((el) => el.classList.add('fx-band'))
   // React, three.js and the scenes load as a separate chunk, only with WebGL.
   if (hasWebGL()) import('./mount3d').then((m) => m.mountScenes())
   if (still) return

@@ -22,4 +22,6 @@ export function mountScenes() {
   if (skills) mount(skills, 'fx-skills', SkillsField)
   const cred = document.querySelector<HTMLElement>('section.cred')
   if (cred) mount(cred, 'fx-cred', CredTerrain)
+  const matters = document.querySelector<HTMLElement>('section.matters')
+  if (matters) mount(matters, 'fx-cred', CredTerrain)
 }

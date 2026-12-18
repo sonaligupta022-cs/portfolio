@@ -43,22 +43,22 @@ html.lenis, html.lenis body { height: auto; }
 .hero h1 .ln > span, .footer .big > span, #about-title .fx-w { white-space: nowrap; }
 
 /* Credentials: a deep navy band with a navy-and-gold aurora (WebGL) over a CSS gradient fallback. */
-.cred.fx-band { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(80px, 10vw, 130px);
+.fx-band { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(80px, 10vw, 130px);
   background:
     radial-gradient(60% 70% at 15% 20%, rgba(36,60,102,.9), transparent 70%),
     radial-gradient(50% 60% at 85% 80%, rgba(212,178,106,.16), transparent 70%),
     linear-gradient(160deg, #0E1B33, #081020); }
-.cred .fx-cred { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
-.cred .fx-cred.on { opacity: 1; }
-.cred .fx-cred canvas { display: block; }
+.fx-band .fx-cred { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.fx-band .fx-cred.on { opacity: 1; }
+.fx-band .fx-cred canvas { display: block; }
 /* The terrain stays in view while the tall section scrolls past (overflow: clip above keeps sticky working). */
-.cred .fx-cred > div { position: sticky !important; top: 0; height: 100vh !important; height: 100lvh !important; }
+.fx-band .fx-cred > div { position: sticky !important; top: 0; height: 100vh !important; height: 100lvh !important; }
 /* The dark panel becomes glass over the aurora; the light panel lifts off it. */
 .cred.fx-band .panel-dark { background: linear-gradient(160deg, rgba(22,40,74,.55), rgba(8,16,32,.55)); border: 1px solid rgba(212,178,106,.22);
   -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 80px -30px rgba(0,0,0,.6); }
 .cred.fx-band .panel-light { box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
-@media (prefers-reduced-motion: reduce) { .cred .fx-cred { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-band .fx-cred { transition: none; } }
 
 /* ---- Credentials motion ---- */
 /* The layer plays the panels' entrance itself, so the page's own fade is switched off here. */
@@ -109,3 +109,17 @@ html.lenis, html.lenis body { height: auto; }
 .cred .timeline li.fx-ms .yr { display: inline-block; font-variant-numeric: tabular-nums; transition: color .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
 .cred .timeline li.fx-ms:hover .yr { color: #B8954E; transform: translateX(4px); }
 .cred .timeline li.fx-ms:hover::before { transform: scale(1.35); }
+
+/* Selected work: the same navy band and wave terrain as Credentials, with the text turned for a dark ground. */
+.matters.fx-band .sec-title { color: #fff; }
+.matters.fx-band .sec-title em { color: #D4B26A; }
+.matters.fx-band .matters-lead { color: rgba(255,255,255,.72); }
+.matters.fx-band .matters-grid, .matters.fx-band .matter { border-color: rgba(255,255,255,.12); }
+.matters.fx-band .matter { position: relative; transition: background-color .45s ease; }
+.matters.fx-band .matter b { color: #D4B26A; text-shadow: 0 0 28px rgba(212,178,106,.25); }
+.matters.fx-band .matter h3 { color: #fff; }
+.matters.fx-band .matter p { color: rgba(255,255,255,.72); }
+.matters.fx-band .matter small { color: rgba(255,255,255,.5); }
+.matters.fx-band .matter::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #D4B26A, transparent); transform: scaleX(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.matters.fx-band .matter:hover::after { transform: scaleX(1); }
