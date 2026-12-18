@@ -38,3 +38,6 @@ html.lenis, html.lenis body { height: auto; }
 #about-title .fx-w { display: inline-block; will-change: transform, filter, opacity; }
 #about-title .fx-swash { position: absolute; left: -1%; bottom: -.12em; width: 102%; height: .26em; overflow: visible; pointer-events: none; }
 #about-title .fx-swash path { fill: none; stroke: var(--mint, #D4B26A); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* Split words must never break between their letters. */
+.hero h1 .ln > span, .footer .big > span, #about-title .fx-w { white-space: nowrap; }
