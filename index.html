@@ -348,6 +348,44 @@
   .card .logo { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; font-size: .95rem; letter-spacing: -.02em; }
   .card .who b { display: block; font-weight: 650; }
   .card .who small { display: block; color: var(--ink-3); font-size: .9rem; }
+  /* Career accordion: with scripts on, each role is a row that opens on its own; one open at a time. */
+  .js .cards { grid-template-columns: 1fr; gap: 14px; }
+  .js .card { padding: 0; display: block; transition: box-shadow .5s, background-color .4s; }
+  .js .card:hover { transform: none; box-shadow: 0 22px 40px -30px rgba(14,27,51,.35); }
+  .js .card.open { box-shadow: 0 30px 60px -34px rgba(14,27,51,.45); }
+  .card h3.card-head { margin: 0; font: inherit; letter-spacing: normal; }
+  .card-toggle { display: flex; width: 100%; align-items: center; gap: 1rem; padding: 1.3rem 1.6rem; margin: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 22px; }
+  .card-toggle:focus-visible { outline: 2px solid var(--forest-3); outline-offset: -4px; }
+  .card-toggle .logo { flex-shrink: 0; }
+  .card-title { flex: 1; min-width: 0; }
+  .card-role { display: block; font-size: 1.22rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+  .card-org { display: block; margin-top: .2rem; color: var(--ink-3); font-size: .9rem; }
+  .card-org b { color: var(--ink); font-weight: 600; }
+  .card-toggle .when { flex-shrink: 0; }
+  .card-pm { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(14,27,51,.25); color: var(--forest); transition: background-color .4s, border-color .4s, color .4s, transform .55s var(--ease); }
+  .card-pm::before, .card-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: currentColor; border-radius: 2px; transition: transform .55s var(--ease); }
+  .card-pm::after { transform: rotate(90deg); }
+  .card-toggle:hover .card-pm { border-color: var(--forest); }
+  .card.open .card-pm { background: var(--forest); border-color: var(--forest); color: var(--mint); transform: rotate(180deg); }
+  .card.open .card-pm::after { transform: rotate(0deg); }
+  .card-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .card.open .card-body { grid-template-rows: 1fr; }
+  .card-inner { overflow: hidden; min-height: 0; padding: 0 1.6rem 0 calc(1.6rem + 46px + 1rem); }
+  .card-inner > :first-child { padding-top: .2rem; }
+  .card-inner > :last-child { margin-bottom: 1.8rem; }
+  .card-inner > * { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s var(--ease); }
+  .card.open .card-inner > * { opacity: 1; transform: none; transition-delay: .12s; }
+  .card.open .card-inner > ul { transition-delay: .2s; }
+  @media (max-width: 560px) {
+    .card-toggle { flex-wrap: wrap; padding: 1.1rem 1.1rem; gap: .7rem .8rem; }
+    .card-toggle .when { order: -2; }
+    .card-toggle::before { content: ""; order: -1; flex-basis: 100%; height: 0; }
+    .card-inner { padding: 0 1.1rem; }
+    .card-pm { width: 34px; height: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-body, .card-inner > *, .card-pm, .card-pm::before, .card-pm::after { transition: none; }
+  }
 
   /* ============ Matters (big numbers strip) ============ */
   .matters { padding: clamp(80px, 10vw, 130px) 0; }
@@ -893,6 +931,38 @@
   if (!reduce) setTimeout(() => document.querySelectorAll('.glass [data-count]').forEach(countUp), 750);
 
   /* services: expand the hovered/focused card */
+  // career accordion: each role collapsed by default, one open at a time
+  const roles = [...document.querySelectorAll('.career .card')];
+  const setRole = (c, on) => {
+    c.classList.toggle('open', on);
+    c.querySelector('.card-toggle').setAttribute('aria-expanded', String(on));
+    c.querySelector('.card-body').inert = !on;
+  };
+  roles.forEach((c, i) => {
+    const h3 = c.querySelector('h3'), when = c.querySelector('.when'), who = c.querySelector('.who');
+    const logo = who.querySelector('.logo'), org = who.querySelector('b').textContent, where = who.querySelector('small').textContent;
+    const head = document.createElement('h3'); head.className = 'card-head';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'card-toggle'; btn.id = 'role-t' + i; btn.setAttribute('aria-controls', 'role-b' + i);
+    btn.append(logo);
+    btn.insertAdjacentHTML('beforeend', `<span class="card-title"><span class="card-role">${h3.innerHTML}</span><span class="card-org"><b>${org}</b> · ${where}</span></span>`);
+    btn.append(when);
+    btn.insertAdjacentHTML('beforeend', '<span class="card-pm" aria-hidden="true"></span>');
+    head.append(btn);
+    h3.remove(); who.remove();
+    const body = document.createElement('div'), inner = document.createElement('div');
+    body.className = 'card-body'; body.id = 'role-b' + i; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', btn.id);
+    inner.className = 'card-inner';
+    [...c.children].forEach(el => inner.append(el));
+    body.append(inner); c.append(head, body);
+    setRole(c, false);
+    btn.addEventListener('click', () => {
+      const opening = !c.classList.contains('open');
+      roles.forEach(x => setRole(x, opening && x === c));
+      if (opening) setTimeout(() => { const r = btn.getBoundingClientRect(); if (r.top < 100) scrollBy({ top: r.top - 120, behavior: reduce ? 'auto' : 'smooth' }); }, 620);
+    });
+  });
+
   // skills accordion: each area collapsed by default, one open at a time
   const skills = [...document.querySelectorAll('#skill-grid .skill')];
   let openSkill = null;
