@@ -7,7 +7,11 @@
 /* Keep the hero text legible over the pages: a soft forest scrim on the text side only. */
 .hero .fx-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,27,51,.72) 0%, rgba(14,27,51,.35) 38%, transparent 60%); pointer-events: none; }
 /* Behind the open heading area at the top of the section, fading out before the skill cards. */
-.skills .fx-skills { bottom: auto; height: min(70vh, 640px); opacity: 0; transition: opacity 1.4s ease; -webkit-mask-image: linear-gradient(#000 45%, transparent 95%); mask-image: linear-gradient(#000 45%, transparent 95%); }
+/* The dot field covers the whole Skills section and stays in view while it scrolls past
+   (overflow: clip, not hidden, so the sticky canvas keeps working). */
+.fx-on .skills, .skills:has(.fx-skills) { overflow: clip; }
+.skills .fx-skills { opacity: 0; transition: opacity 1.4s ease; }
+.skills .fx-skills > div { position: sticky !important; top: 0; height: 100vh !important; height: 100lvh !important; }
 .skills .fx-skills.on { opacity: 1; }
 
 /* Service cards: a soft light follows the cursor over the card. */

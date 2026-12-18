@@ -287,7 +287,8 @@
   /* Skills accordion: with scripts on, each practice area is a row that opens on its own; one open at a time. */
   .js .skill-grid { grid-template-columns: 1fr; gap: 12px; }
   .js .skill-grid .skill.wide { grid-column: auto; }
-  .js .skill { padding: 0; }
+  .js .skill { padding: 0; background: rgba(12,24,46,.55); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
+  .js .skill:hover { background: rgba(18,33,60,.62); }
   .skill-toggle { display: flex; width: 100%; align-items: center; gap: .9rem; padding: 1.25rem 1.5rem; margin: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 22px; }
   .skill-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
   .skill-toggle .skill-top { flex: 1; min-width: 0; }
@@ -308,7 +309,7 @@
   .skill-inner > * { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s var(--ease); }
   .skill.open .skill-inner > * { opacity: 1; transform: none; transition-delay: .12s; }
   .skill.open .skill-inner > ul { transition-delay: .2s; }
-  .js .skill.open { background: rgba(255,255,255,.075); border-color: rgba(212,178,106,.45); }
+  .js .skill.open { background: rgba(16,30,56,.78); border-color: rgba(212,178,106,.45); }
   @media (max-width: 560px) {
     .skill-toggle { padding: 1.1rem 1.1rem; gap: .7rem; }
     .skill-inner { padding: 0 1.1rem; }
