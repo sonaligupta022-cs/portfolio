@@ -127,8 +127,8 @@ html.lenis, html.lenis body { height: auto; }
 /* Footer signature: signed in gold ink in the open space at the foot of the page, above the bar. */
 .footer .fx-sign { position: absolute; z-index: -1; pointer-events: none; left: calc((100% - var(--wrap)) / 2 + var(--wrap) * .4); bottom: 150px; width: min(34vw, 500px); transform: rotate(-5deg); }
 .footer .fx-sign svg { display: block; width: 100%; height: auto; }
-.footer .fx-sig-t { font-family: var(--serif); font-style: italic; font-size: 176px; fill: url(#fx-ink); stroke: #E2C383; stroke-width: 1.1; stroke-opacity: .5; filter: drop-shadow(0 0 18px rgba(212,178,106,.25)); }
+.footer .fx-sig-t { font-family: var(--serif); font-style: italic; font-size: 176px; fill: url(#fx-ink); stroke: #16284A; stroke-width: 1.1; stroke-opacity: .6; filter: drop-shadow(0 6px 14px rgba(14,27,51,.18)); }
 .footer .fx-sig-fl { fill: none; stroke: url(#fx-ink); stroke-width: 3.2; stroke-linecap: round; }
-.footer .fx-sig-glint { fill: none; stroke: #FFF4DA; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(226,195,131,.9)); }
-.footer .fx-sig-nib { fill: #FFF4DA; filter: drop-shadow(0 0 8px rgba(212,178,106,1)) drop-shadow(0 0 2px #B8954E); }
+.footer .fx-sig-glint { fill: none; stroke: #8FA6CF; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(91,118,168,.85)); }
+.footer .fx-sig-nib { fill: #16284A; filter: drop-shadow(0 0 7px rgba(36,60,102,.75)) drop-shadow(0 0 2px #0E1B33); }
 @media (max-width: 760px) { .footer .fx-sign { position: relative; left: auto; bottom: auto; width: 78vw; margin: 2.4rem 0 -1.4rem auto; } }

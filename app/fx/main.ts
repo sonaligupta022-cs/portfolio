@@ -303,7 +303,7 @@ function footerSignature() {
   box.innerHTML = `<svg viewBox="0 0 1000 280" overflow="visible">
     <defs>
       <linearGradient id="fx-ink" x1="0" x2="1" y1="0" y2="0.3">
-        <stop offset="0" stop-color="#A9853F"/><stop offset=".45" stop-color="#E2C383"/><stop offset="1" stop-color="#9C7A3A"/>
+        <stop offset="0" stop-color="#0E1B33"/><stop offset=".5" stop-color="#2C4A7C"/><stop offset="1" stop-color="#0A1428"/>
       </linearGradient>
       <clipPath id="fx-wipe"><rect class="fx-sig-wipe" x="-20" y="-40" width="0" height="360"/></clipPath>
     </defs>
