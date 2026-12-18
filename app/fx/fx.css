@@ -124,13 +124,11 @@ html.lenis, html.lenis body { height: auto; }
   background: linear-gradient(90deg, transparent, #D4B26A, transparent); transform: scaleX(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .matters.fx-band .matter:hover::after { transform: scaleX(1); }
 
-/* Footer seal: an engraved gold rosette watermark on the ivory footer, turning very slowly. */
-.footer .fx-seal { position: absolute; z-index: -1; pointer-events: none; width: min(78vw, 820px); aspect-ratio: 1; right: max(-260px, -18vw); top: -220px; opacity: .55; }
-.footer .fx-seal svg { width: 100%; height: 100%; display: block; animation: fx-seal-turn 240s linear infinite; }
-.footer .fx-seal path { stroke: #B8954E; vector-effect: non-scaling-stroke; }
-.footer .fx-seal .o { stroke-width: .7; opacity: .55; }
-.footer .fx-seal .m { stroke-width: .7; opacity: .45; }
-.footer .fx-seal .c { stroke-width: .8; opacity: .6; }
-@keyframes fx-seal-turn { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .footer .fx-seal svg { animation: none; } }
-@media (max-width: 760px) { .footer .fx-seal { width: 120vw; right: -50vw; top: -120px; opacity: .4; } }
+/* Footer signature: signed in gold ink in the open space at the foot of the page, above the bar. */
+.footer .fx-sign { position: absolute; z-index: -1; pointer-events: none; left: calc((100% - var(--wrap)) / 2 + var(--wrap) * .4); bottom: 150px; width: min(34vw, 500px); transform: rotate(-5deg); }
+.footer .fx-sign svg { display: block; width: 100%; height: auto; }
+.footer .fx-sig-t { font-family: var(--serif); font-style: italic; font-size: 176px; fill: url(#fx-ink); stroke: #B8954E; stroke-width: 1.1; stroke-opacity: .55; }
+.footer .fx-sig-fl { fill: none; stroke: url(#fx-ink); stroke-width: 3.2; stroke-linecap: round; }
+.footer .fx-sig-glint { fill: none; stroke: #FFF4DA; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(226,195,131,.9)); }
+.footer .fx-sig-nib { fill: #FFF4DA; filter: drop-shadow(0 0 8px rgba(212,178,106,1)) drop-shadow(0 0 2px #B8954E); }
+@media (max-width: 760px) { .footer .fx-sign { position: relative; left: auto; bottom: auto; width: 78vw; margin: 2.4rem 0 -1.4rem auto; } }

@@ -291,31 +291,70 @@ function milestone(li: HTMLElement) {
   ScrollTrigger.create({ trigger: li, start: 'top 88%', once: true, onEnter: () => tl.play() })
 }
 
-/** Footer seal: an engraved guilloché rosette, drawn once as SVG (the same weave as the bands above). */
-function footerSeal() {
+/** Footer signature: "Sonali Gupta" is signed in gold ink, left to right, with a glinting nib
+ *  at the pen's edge; a flourish underlines it, then a glint of light runs along the flourish. */
+function footerSignature() {
   const foot = document.querySelector<HTMLElement>('.footer')
   if (!foot) return
-  const band = (r0: number, r1: number, petals: number, lines: number, p0: number, seg = 360) => {
-    let d = ''
-    for (let i = 0; i < lines; i++) {
-      const a = i / (lines - 1), R = r0 + (r1 - r0) * a, w = r1 - r0, ph = a * 5.4 + p0
-      for (let j = 0; j <= seg; j++) {
-        const th = (Math.PI * 2 * j) / seg
-        const r = R + w * 0.26 * Math.sin(petals * th + ph) + w * 0.12 * Math.sin((petals * 0.5 + 1) * th - ph * 0.7)
-        d += `${j ? 'L' : 'M'}${(500 + r * Math.cos(th)).toFixed(1)} ${(500 + r * Math.sin(th)).toFixed(1)}`
-      }
-      d += 'Z'
-    }
-    return d
+  const fl = 'M40 236 C 230 204, 450 262, 640 226 S 900 196, 975 214'
+  const box = document.createElement('div')
+  box.className = 'fx-sign'
+  box.setAttribute('aria-hidden', 'true')
+  box.innerHTML = `<svg viewBox="0 0 1000 280" overflow="visible">
+    <defs>
+      <linearGradient id="fx-ink" x1="0" x2="1" y1="0" y2="0.3">
+        <stop offset="0" stop-color="#A9853F"/><stop offset=".45" stop-color="#E2C383"/><stop offset="1" stop-color="#9C7A3A"/>
+      </linearGradient>
+      <clipPath id="fx-wipe"><rect class="fx-sig-wipe" x="-20" y="-40" width="0" height="360"/></clipPath>
+    </defs>
+    <g clip-path="url(#fx-wipe)"><text class="fx-sig-t" x="20" y="190">Sonali Gupta</text></g>
+    <path class="fx-sig-fl" d="${fl}"/>
+    <path class="fx-sig-glint" d="${fl}"/>
+    <circle class="fx-sig-nib" r="6" cx="20" cy="170"/>
+  </svg>`
+  const grid = foot.querySelector('.foot')
+  if (grid) grid.after(box)
+  else foot.prepend(box)
+
+  const wipe = box.querySelector<SVGRectElement>('.fx-sig-wipe')!
+  const text = box.querySelector<SVGTextElement>('.fx-sig-t')!
+  const flo = box.querySelector<SVGPathElement>('.fx-sig-fl')!
+  const glint = box.querySelector<SVGPathElement>('.fx-sig-glint')!
+  const nib = box.querySelector<SVGCircleElement>('.fx-sig-nib')!
+  const len = flo.getTotalLength()
+  gsap.set(flo, { strokeDasharray: len, strokeDashoffset: len })
+  gsap.set(glint, { strokeDasharray: `90 ${len}`, strokeDashoffset: 90, opacity: 0 })
+  gsap.set(text, { fillOpacity: 0, strokeDasharray: 420, strokeDashoffset: 420 })
+
+  if (still) {
+    gsap.set(wipe, { attr: { width: 1040 } })
+    gsap.set(text, { fillOpacity: 1, strokeDashoffset: 0 })
+    gsap.set(flo, { strokeDashoffset: 0 })
+    gsap.set(nib, { opacity: 0 })
+    return
   }
-  const seal = document.createElement('div')
-  seal.className = 'fx-seal'
-  seal.setAttribute('aria-hidden', 'true')
-  seal.innerHTML = '<svg viewBox="0 0 1000 1000" fill="none" stroke-linejoin="round">' +
-    `<path class="o" d="${band(300, 470, 18, 26, 0)}"/>` +
-    `<path class="m" d="${band(150, 260, 12, 18, 1.3)}"/>` +
-    `<path class="c" d="${band(70, 120, 8, 10, 2.1)}"/></svg>`
-  foot.prepend(seal)
+
+  const pen = { x: 0 }
+  const tl = gsap.timeline({ paused: true })
+  // the pen travels left to right, the ink outline is laid down, then the ink fills in
+  tl.to(pen, {
+    x: 1040, duration: 2.6, ease: 'power1.inOut',
+    onUpdate: () => {
+      wipe.setAttribute('width', String(pen.x))
+      nib.setAttribute('cx', String(20 + pen.x * 0.93))
+      nib.setAttribute('cy', String(160 + Math.sin(pen.x / 26) * 34))
+    },
+  })
+    .fromTo(nib, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.3 }, 0)
+    .to(text, { strokeDashoffset: 0, duration: 2.6, ease: 'power1.inOut' }, 0)
+    .to(text, { fillOpacity: 1, duration: 1.2, ease: 'power2.out' }, 1.5)
+    .to(nib, { opacity: 0, scale: 0.4, duration: 0.4 }, 2.5)
+    // the flourish is drawn in one stroke
+    .to(flo, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, 2.35)
+    .set(glint, { opacity: 1 })
+    // afterwards, now and then, light runs along the flourish
+    .fromTo(glint, { strokeDashoffset: 90 }, { strokeDashoffset: -len, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 5 }, 3.6)
+  ScrollTrigger.create({ trigger: foot, start: 'top 70%', once: true, onEnter: () => tl.play() })
 }
 
 function cardSpotlight() {
@@ -349,7 +388,7 @@ function start() {
   injectStyles()
   // Credentials becomes a deep navy band; the aurora canvas paints over this fallback when WebGL is on.
   document.querySelectorAll('section.cred, section.matters').forEach((el) => el.classList.add('fx-band'))
-  footerSeal()
+  footerSignature()
   // React, three.js and the scenes load as a separate chunk, only with WebGL.
   if (hasWebGL()) import('./mount3d').then((m) => m.mountScenes())
   if (still) return
