@@ -1,0 +1,8 @@
+# GitHub Pages: publish the static site only. app/ holds the source of the
+# motion layer (built into assets/fx with `npm run build:fx`), not pages.
+exclude:
+  - app
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock

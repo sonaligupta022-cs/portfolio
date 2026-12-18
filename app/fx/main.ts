@@ -1,0 +1,243 @@
+import css from './fx.css?inline'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { fx, hasWebGL, isPhone, reducedMotion } from './state'
+
+gsap.registerPlugin(ScrollTrigger)
+
+
+const still = reducedMotion()
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
+
+function injectStyles() {
+  const s = document.createElement('style')
+  s.dataset.fx = ''
+  s.textContent = css
+  document.head.append(s)
+}
+
+function smoothScroll() {
+  if (still) return
+  const lenis = new Lenis({ duration: 1.1, anchors: true, easing: (t) => 1 - Math.pow(1 - t, 4) })
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((t) => lenis.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
+  // The menu sheet locks the body; pause smooth scroll while it is open.
+  const sheet = document.getElementById('sheet')
+  if (sheet) new MutationObserver(() => (sheet.classList.contains('open') ? lenis.stop() : lenis.start())).observe(sheet, { attributes: true, attributeFilter: ['class'] })
+}
+
+function pointer() {
+  addEventListener('pointermove', (e) => {
+    fx.pointerX = (e.clientX / innerWidth) * 2 - 1
+    fx.pointerY = (e.clientY / innerHeight) * 2 - 1
+  }, { passive: true })
+}
+
+function scrollMotion() {
+  const hero = document.querySelector<HTMLElement>('.hero')
+  if (hero) {
+    ScrollTrigger.create({
+      trigger: hero, start: 'top top', end: 'bottom top', scrub: true,
+      onUpdate: (s) => { fx.heroOut = s.progress },
+    })
+    // hero content eases up and dims as the page moves on
+    gsap.to('.hero-inner', { yPercent: -10, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+  }
+
+  // photographs drift inside their frames
+  document.querySelectorAll<HTMLImageElement>('.photo-card .frame img').forEach((img) => {
+    gsap.fromTo(img, { yPercent: -6, scale: 1.14 }, {
+      yPercent: 6, scale: 1.14, ease: 'none',
+      scrollTrigger: { trigger: img.closest('figure') ?? img, start: 'top bottom', end: 'bottom top', scrub: true },
+    })
+  })
+
+  // selected work: rupee figures roll up when they arrive
+  document.querySelectorAll<HTMLElement>('.matter > b').forEach((b) => {
+    const m = b.textContent!.match(/^(₹?)([\d,]+)(.*)$/)
+    if (!m) return
+    const [, pre, num, post] = m
+    const end = Number(num.replace(/,/g, ''))
+    const o = { v: 0 }
+    b.setAttribute('aria-label', b.textContent!)
+    ScrollTrigger.create({
+      trigger: b, start: 'top 88%', once: true,
+      onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'expo.out', onUpdate: () => { b.textContent = pre + Math.round(o.v).toLocaleString('en-IN') + post } }),
+    })
+    b.textContent = pre + '0' + post
+  })
+
+  // footer name: letters rise with the scroll
+  const big = document.querySelector<HTMLElement>('.footer .big')
+  if (big) {
+    big.querySelectorAll<HTMLElement>(':scope > span').forEach((word) => {
+      word.innerHTML = [...word.textContent!].map((ch) => `<span class="fx-ch">${ch}</span>`).join('')
+    })
+    gsap.fromTo(big.querySelectorAll('.fx-ch'), { yPercent: 110, y: 0 }, {
+      yPercent: 0, y: 0, ease: 'power3.out', stagger: 0.04,
+      scrollTrigger: { trigger: big, start: 'top 95%', end: 'top 55%', scrub: 0.6 },
+    })
+  }
+}
+
+/** Hero headline: letters rise in, a light passes over the first line, letters lift near the cursor. */
+function headline() {
+  const h1 = document.querySelector<HTMLElement>('.hero h1')
+  if (!h1) return
+  const lines = [...h1.querySelectorAll<HTMLElement>('.ln')]
+  const words = lines.map((ln) => ln.querySelector<HTMLElement>(':scope > span')).filter(Boolean) as HTMLElement[]
+  const byLine = words.map((w) => {
+    w.innerHTML = [...w.textContent!].map((ch) => `<span class="fx-l">${ch}</span>`).join('')
+    return [...w.querySelectorAll<HTMLElement>('.fx-l')]
+  })
+  const all = byLine.flat()
+
+  // 1. Entrance: letter by letter, line by line, out of each line's mask. If this layer
+  // arrives late (slow network), the page's own line rise has already played: skip it.
+  const tl = gsap.timeline({ delay: 0.15 })
+  const early = performance.now() < 1200
+  if (early) {
+    byLine.forEach((letters, i) => {
+      tl.fromTo(letters, { yPercent: 115, rotate: 9, opacity: 0 }, {
+        yPercent: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.028,
+      }, i * 0.16)
+    })
+  }
+  // 2. A light passes over the first line once the letters have landed.
+  const first = byLine[0] ?? []
+  const base = words[0] ? getComputedStyle(words[0]).color : ''
+  const pass = () => gsap.timeline({ onComplete: () => { gsap.set(first, { clearProps: 'color,textShadow' }) } })
+    .to(first, { color: '#FFF4DA', textShadow: '0 0 28px rgba(212,178,106,.65)', duration: 0.22, stagger: 0.045, ease: 'sine.out' })
+    .to(first, { color: base, textShadow: '0 0 0px rgba(212,178,106,0)', duration: 0.5, stagger: 0.045, ease: 'sine.inOut' }, 0.22)
+  tl.add(pass(), '-=0.2')
+  // Once every letter has landed, open the line masks so lifted letters are not clipped.
+  tl.call(() => lines.forEach((l) => { l.style.overflow = 'visible' }))
+
+  // 3. Letters near the cursor lift in a wave (mouse only).
+  if (fine) {
+    const lift = all.map((l) => gsap.quickTo(l, 'y', { duration: 0.5, ease: 'power3.out' }))
+    let raf = 0
+    h1.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        all.forEach((l, i) => {
+          const r = l.getBoundingClientRect()
+          const d = Math.hypot(e.clientX - (r.left + r.width / 2), (e.clientY - (r.top + r.height / 2)) * 1.6)
+          lift[i](-Math.max(0, 1 - d / 160) * 14)
+        })
+      })
+    })
+    h1.addEventListener('pointerleave', () => { lift.forEach((f) => f(0)); pass() })
+  }
+
+  // 4. Leaving the hero, the three lines slide apart.
+  const hero = h1.closest('.hero')
+  ;[-7, 9, -4].forEach((x, i) => {
+    if (lines[i]) gsap.to(lines[i], { xPercent: x, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+  })
+}
+
+/** About heading: an editorial reveal for "Governance for groups / that grow across / borders and boardrooms". */
+function aboutTitle() {
+  const h2 = document.getElementById('about-title')
+  if (!h2) return
+  const lines = [...h2.querySelectorAll<HTMLElement>(':scope > span')]
+  if (!lines.length) return
+  h2.setAttribute('aria-label', lines.map((l) => l.textContent).join(' '))
+  lines.forEach((line) => {
+    const words = line.textContent!.trim().split(/\s+/)
+    line.setAttribute('aria-hidden', 'true')
+    line.innerHTML = `<span class="fx-in">${words.map((w) => `<span class="fx-w">${w}</span>`).join(' ')}</span>`
+  })
+  h2.classList.add('fx-split')
+
+  // The drawn underline sits under the serif line.
+  const serif = h2.querySelector<HTMLElement>('.s .fx-in')
+  let path: SVGPathElement | null = null
+  if (serif) {
+    serif.insertAdjacentHTML('beforeend',
+      '<svg class="fx-swash" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M3 15 C 70 6, 120 20, 190 12 S 320 4, 397 13" /></svg>')
+    path = serif.querySelector('path')
+  }
+  const len = path ? path.getTotalLength() : 0
+  const draw = () => path && gsap.fromTo(path, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' })
+  if (path) gsap.set(path, { strokeDasharray: len, strokeDashoffset: len })
+
+  const byLine = lines.map((l) => [...l.querySelectorAll<HTMLElement>('.fx-w')])
+  const bold = h2.querySelector<HTMLElement>('.b')
+  gsap.set(byLine.flat(), { yPercent: 110, opacity: 0, filter: 'blur(10px)' })
+  if (bold) gsap.set(bold, { fontWeight: 300 })
+
+  const tl = gsap.timeline({ paused: true })
+  byLine.forEach((words, i) => {
+    tl.to(words, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.15, ease: 'expo.out', stagger: 0.07 }, i * 0.2)
+  })
+  // "that grow across": the line grows from light to its full weight.
+  if (bold) tl.to(bold, { fontWeight: 650, duration: 1.1, ease: 'power2.inOut' }, 0.55)
+  if (path) tl.add(draw()!, 0.85)
+  tl.call(() => { gsap.set(byLine.flat(), { clearProps: 'filter,willChange' }) })
+
+  ScrollTrigger.create({ trigger: h2, start: 'top 82%', once: true, onEnter: () => tl.play() })
+
+  // Hovering the serif line draws the underline again.
+  if (fine && serif && path) serif.addEventListener('pointerenter', () => { if (!tl.isActive()) draw() })
+
+  // The three lines drift at slightly different speeds as the section passes.
+  const about = h2.closest('section')
+  if (isPhone()) return // on a narrow column the drift reads as misaligned lines
+  lines.forEach((line, i) => {
+    gsap.fromTo(line, { x: [-14, 10, 22][i] ?? 0 }, {
+      x: [8, -6, -12][i] ?? 0, ease: 'none',
+      scrollTrigger: { trigger: about, start: 'top bottom', end: 'bottom top', scrub: true },
+    })
+  })
+}
+
+function cardSpotlight() {
+  document.querySelectorAll<HTMLElement>('.svc').forEach((card) => {
+    const spot = document.createElement('span')
+    spot.className = 'fx-spot'
+    spot.setAttribute('aria-hidden', 'true')
+    card.prepend(spot)
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      card.style.setProperty('--my', `${e.clientY - r.top}px`)
+    })
+  })
+}
+
+function magneticButtons() {
+  document.querySelectorAll<HTMLElement>('.btn').forEach((btn) => {
+    const toX = gsap.quickTo(btn, 'x', { duration: 0.45, ease: 'power3.out' })
+    const toY = gsap.quickTo(btn, 'y', { duration: 0.45, ease: 'power3.out' })
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect()
+      toX((e.clientX - (r.left + r.width / 2)) * 0.25)
+      toY((e.clientY - (r.top + r.height / 2)) * 0.35)
+    })
+    btn.addEventListener('pointerleave', () => { toX(0); toY(0) })
+  })
+}
+
+function start() {
+  injectStyles()
+  // React, three.js and the scenes load as a separate chunk, only with WebGL.
+  if (hasWebGL()) import('./mount3d').then((m) => m.mountScenes())
+  if (still) return
+  document.documentElement.classList.add('fx-on')
+  pointer()
+  smoothScroll()
+  headline()
+  aboutTitle()
+  scrollMotion()
+  cardSpotlight()
+  if (fine) magneticButtons()
+  addEventListener('load', () => ScrollTrigger.refresh())
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
+else start()

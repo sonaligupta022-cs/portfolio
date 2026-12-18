@@ -1,0 +1,40 @@
+/* Motion layer for the live site. Adds canvases and effects; changes no layout. */
+.fx-hero, .fx-skills { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.fx-hero canvas, .fx-skills canvas { display: block; }
+/* The 3D pages sit over the lit grid but under the hero's sweep of light and its content. */
+.hero .fx-hero { opacity: 0; transition: opacity 1.6s cubic-bezier(.2,.7,.2,1) .3s; }
+.hero .fx-hero.on { opacity: 1; }
+/* Keep the hero text legible over the pages: a soft forest scrim on the text side only. */
+.hero .fx-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,27,51,.72) 0%, rgba(14,27,51,.35) 38%, transparent 60%); pointer-events: none; }
+/* Behind the open heading area at the top of the section, fading out before the skill cards. */
+.skills .fx-skills { bottom: auto; height: min(70vh, 640px); opacity: 0; transition: opacity 1.4s ease; -webkit-mask-image: linear-gradient(#000 45%, transparent 95%); mask-image: linear-gradient(#000 45%, transparent 95%); }
+.skills .fx-skills.on { opacity: 1; }
+
+/* Service cards: a soft light follows the cursor over the card. */
+.svc .fx-spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(212,178,106,.28), transparent 60%); }
+.svc:hover .fx-spot { opacity: 1; }
+
+/* Footer name: each letter rises on its own. */
+.fx-on .footer .big > span { animation: none !important; transform: none !important; opacity: 1 !important; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.footer .big .fx-ch { display: inline-block; will-change: transform; transition: none !important; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .fx-hero, .skills .fx-skills { transition: none; }
+}
+
+/* Hero headline: the layer animates each letter, so the page's own line rise is switched off. */
+.fx-on .hero h1 .ln > span { animation: none !important; transform: none !important; }
+.hero h1 .fx-l { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
+
+/* About heading: words rise and focus line by line, the bold line grows to its weight,
+   and a drawn underline runs under the serif line. The page's own fade is switched off. */
+.fx-on #about-title.rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+#about-title.fx-split > span { overflow: hidden; padding: 0 .12em .22em 0; margin-bottom: -.22em; }
+#about-title .fx-in { display: inline-block; position: relative; }
+#about-title .fx-w { display: inline-block; will-change: transform, filter, opacity; }
+#about-title .fx-swash { position: absolute; left: -1%; bottom: -.12em; width: 102%; height: .26em; overflow: visible; pointer-events: none; }
+#about-title .fx-swash path { fill: none; stroke: var(--mint, #D4B26A); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }

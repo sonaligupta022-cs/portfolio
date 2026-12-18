@@ -11,7 +11,7 @@
     '.cf-dlg::backdrop{background:rgba(10,30,27,.6);backdrop-filter:blur(4px)}' +
     '.cf-in{padding:32px clamp(20px,5vw,40px) 36px;position:relative}' +
     '.cf-dlg h2{margin:0 0 .3rem;font-size:1.7rem;letter-spacing:-.03em;font-weight:650;line-height:1.15}' +
-    '.cf-dlg .cf-sub{margin:0 0 1.4rem;color:#4F5755;font-size:.97rem;line-height:1.5}' +
+    '.cf-dlg .cf-sub{margin:0 0 1.4rem;color:#4B5263;font-size:.97rem;line-height:1.5}' +
     '.cf-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#E6E2DA;color:#121619;cursor:pointer;font-size:1.3rem;line-height:1}' +
     '.cf-x:hover{background:#d9d4c9}' +
     '.cf-f{display:grid;gap:.9rem}' +
@@ -20,13 +20,13 @@
     '.cf-f label{display:grid;gap:.35rem;font-size:.85rem;font-weight:550;color:#121619}' +
     '.cf-f input,.cf-f textarea{font:inherit;font-size:1rem;font-weight:400;color:#121619;background:#fff;border:1px solid #E6E2DA;border-radius:12px;padding:.7rem .9rem;width:100%;box-sizing:border-box}' +
     '.cf-f textarea{min-height:120px;resize:vertical}' +
-    '.cf-f input:focus,.cf-f textarea:focus{outline:2px solid #6CC6B1;outline-offset:1px;border-color:#6CC6B1}' +
+    '.cf-f input:focus,.cf-f textarea:focus{outline:2px solid #B8913F;outline-offset:1px;border-color:#B8913F}' +
     '.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
     '.cf-go{justify-self:start;display:inline-flex;align-items:center;padding:.85rem 1.6rem;border-radius:99px;border:0;background:#121619;color:#fff;font:inherit;font-weight:550;cursor:pointer;margin-top:.3rem}' +
-    '.cf-go:hover{background:#173A33}.cf-go[disabled]{opacity:.6;cursor:progress}' +
-    '.cf-msg{margin:0;font-size:.95rem;min-height:1.4em}.cf-msg.err{color:#B3261E}.cf-msg.ok{color:#2C7A69}' +
+    '.cf-go:hover{background:#16284A}.cf-go[disabled]{opacity:.6;cursor:progress}' +
+    '.cf-msg{margin:0;font-size:.95rem;min-height:1.4em}.cf-msg.err{color:#B3261E}.cf-msg.ok{color:#7A5A1E}' +
     '.cf-done{display:none;text-align:left}.cf-dlg.sent .cf-f{display:none}.cf-dlg.sent .cf-done{display:block}' +
-    '.cf-done p{color:#4F5755;margin:0 0 1.2rem}';
+    '.cf-done p{color:#4B5263;margin:0 0 1.2rem}';
 
   var st = document.createElement('style');
   st.textContent = css;
