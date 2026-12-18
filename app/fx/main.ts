@@ -291,6 +291,33 @@ function milestone(li: HTMLElement) {
   ScrollTrigger.create({ trigger: li, start: 'top 88%', once: true, onEnter: () => tl.play() })
 }
 
+/** Footer seal: an engraved guilloché rosette, drawn once as SVG (the same weave as the bands above). */
+function footerSeal() {
+  const foot = document.querySelector<HTMLElement>('.footer')
+  if (!foot) return
+  const band = (r0: number, r1: number, petals: number, lines: number, p0: number, seg = 360) => {
+    let d = ''
+    for (let i = 0; i < lines; i++) {
+      const a = i / (lines - 1), R = r0 + (r1 - r0) * a, w = r1 - r0, ph = a * 5.4 + p0
+      for (let j = 0; j <= seg; j++) {
+        const th = (Math.PI * 2 * j) / seg
+        const r = R + w * 0.26 * Math.sin(petals * th + ph) + w * 0.12 * Math.sin((petals * 0.5 + 1) * th - ph * 0.7)
+        d += `${j ? 'L' : 'M'}${(500 + r * Math.cos(th)).toFixed(1)} ${(500 + r * Math.sin(th)).toFixed(1)}`
+      }
+      d += 'Z'
+    }
+    return d
+  }
+  const seal = document.createElement('div')
+  seal.className = 'fx-seal'
+  seal.setAttribute('aria-hidden', 'true')
+  seal.innerHTML = '<svg viewBox="0 0 1000 1000" fill="none" stroke-linejoin="round">' +
+    `<path class="o" d="${band(300, 470, 18, 26, 0)}"/>` +
+    `<path class="m" d="${band(150, 260, 12, 18, 1.3)}"/>` +
+    `<path class="c" d="${band(70, 120, 8, 10, 2.1)}"/></svg>`
+  foot.prepend(seal)
+}
+
 function cardSpotlight() {
   document.querySelectorAll<HTMLElement>('.svc').forEach((card) => {
     const spot = document.createElement('span')
@@ -322,6 +349,7 @@ function start() {
   injectStyles()
   // Credentials becomes a deep navy band; the aurora canvas paints over this fallback when WebGL is on.
   document.querySelectorAll('section.cred, section.matters').forEach((el) => el.classList.add('fx-band'))
+  footerSeal()
   // React, three.js and the scenes load as a separate chunk, only with WebGL.
   if (hasWebGL()) import('./mount3d').then((m) => m.mountScenes())
   if (still) return
