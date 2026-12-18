@@ -2,7 +2,7 @@ import { createElement, Suspense, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import HeroSheets from './HeroSheets'
 import SkillsField from './SkillsField'
-import CredTerrain from './CredTerrain'
+import BandGuilloche from './BandGuilloche'
 
 /** Loaded only when WebGL is available: React, three.js and the two scenes. */
 function mount(host: HTMLElement, cls: string, Comp: ComponentType<{ host: HTMLElement }>, after?: Element | null) {
@@ -21,7 +21,7 @@ export function mountScenes() {
   const skills = document.querySelector<HTMLElement>('section.skills')
   if (skills) mount(skills, 'fx-skills', SkillsField)
   const cred = document.querySelector<HTMLElement>('section.cred')
-  if (cred) mount(cred, 'fx-cred', CredTerrain)
+  if (cred) mount(cred, 'fx-cred', BandGuilloche)
   const matters = document.querySelector<HTMLElement>('section.matters')
-  if (matters) mount(matters, 'fx-cred', CredTerrain)
+  if (matters) mount(matters, 'fx-cred', BandGuilloche)
 }

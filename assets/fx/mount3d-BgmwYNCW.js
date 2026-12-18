@@ -4264,41 +4264,50 @@ void main() {
 }
 `;function aD({still:t}){let r=x.useRef(null),i=x.useMemo(()=>{let t=e()?60:110,n=.36,r=new Float32Array(t*46*3),i=0;for(let e=0;e<t;e++)for(let a=0;a<46;a++)r[i++]=(e-t/2)*n,r[i++]=0,r[i++]=-a*n;let a=new G;return a.setAttribute(`position`,new Sc(r,3)),a},[]),a=x.useMemo(()=>({uTime:{value:0},uColor:{value:new U(`#D4B26A`)}}),[]);return aw((e,i)=>{!t&&r.current&&(r.current.uniforms.uTime.value+=i);let a=e.camera;a.position.x=ea.damp(a.position.x,t?0:n.pointerX*.8,2,i),a.lookAt(0,0,-6)}),h9.jsx(`points`,{geometry:i,children:h9.jsx(`shaderMaterial`,{ref:r,vertexShader:rD,fragmentShader:iD,uniforms:a,transparent:!0,depthWrite:!1})})}function oD({host:e}){let n=xE(x.useRef(e)),r=t();return h9.jsx(bE,{dpr:[1,1.5],camera:{position:[0,2.4,3],fov:55},gl:{antialias:!1,alpha:!0},frameloop:r?`demand`:n?`always`:`never`,children:h9.jsx(aD,{still:r})})}var sD=`
 uniform float uTime;
-uniform vec2 uPointer;   // pointer on the surface, in world x / z
-varying float vFade;
-varying float vCrest;
-
-float h(vec2 p, float t) {
-  float z = p.y + t * 1.6;                       // the swell travels toward the camera
-  float v = sin(p.x * 0.32 + z * 0.22) * 0.75
-          + sin(p.x * 0.71 - z * 0.37 + 1.3) * 0.35
-          + sin(z * 0.55 + p.x * 0.12) * 0.30
-          + sin(p.x * 1.3 + z * 0.9 + t) * 0.08;
-  // ripple rings spread from the cursor
-  float d = length(p - uPointer);
-  v += sin(d * 2.6 - t * 3.2) * exp(-d * 0.38) * 0.45;
-  return v;
-}
+uniform float uR0;
+uniform float uR1;
+uniform float uPetals;
+uniform float uDir;
+uniform vec3 uPointer;   // pointer in world space
+attribute float aT;      // 0..1 around the curve
+attribute float aI;      // 0..1 across the band of curves
+varying float vT;
+varying float vI;
+varying float vNear;
 
 void main() {
-  vec3 p = position;
-  float y = h(p.xz, uTime);
-  // keep the surface low under the panels and let it rise toward the horizon
-  p.y = y * mix(0.55, 1.25, smoothstep(2.0, -26.0, p.z)) - 1.6;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_Position = projectionMatrix * mv;
-  float d = -mv.z;
-  vFade = smoothstep(42.0, 10.0, d) * smoothstep(1.0, 4.5, d);
-  vCrest = smoothstep(0.2, 1.3, y);
+  float th = aT * 6.2831853;
+  float ph = aI * 5.4 + uTime * 0.22 * uDir;
+  float R = mix(uR0, uR1, aI);
+  float w = (uR1 - uR0);
+  float r = R
+    + w * 0.26 * sin(uPetals * th + ph)
+    + w * 0.12 * sin((uPetals * 0.5 + 1.0) * th - ph * 0.7 + uTime * 0.12);
+  vec3 p = vec3(r * cos(th), r * sin(th), sin(uPetals * th + ph) * w * 0.05);
+  vec4 world = modelMatrix * vec4(p, 1.0);
+  vNear = exp(-pow(distance(world.xy, uPointer.xy), 2.0) * 0.55);
+  vT = aT;
+  vI = aI;
+  gl_Position = projectionMatrix * viewMatrix * world;
 }
 `,cD=`
+uniform float uTime;
+uniform float uDir;
+uniform float uAlpha;
 uniform vec3 uGold;
 uniform vec3 uSteel;
-varying float vFade;
-varying float vCrest;
+varying float vT;
+varying float vI;
+varying float vNear;
 void main() {
-  vec3 col = mix(uSteel, uGold, 0.35 + vCrest * 0.65);
-  float a = vFade * (0.32 + vCrest * 0.68);
+  float th = vT * 6.2831853;
+  // a glint of light travels round the rosette
+  float glint = pow(0.5 + 0.5 * cos(th - uTime * 0.45 * uDir), 28.0);
+  // the band is brightest at its middle lines, like a worn engraving
+  float edge = 1.0 - pow(abs(vI - 0.5) * 2.0, 2.0);
+  vec3 col = mix(uSteel, uGold, 0.45 + 0.55 * edge);
+  float a = uAlpha * (0.35 + 0.65 * edge) * (1.0 + glint * 2.5 + vNear * 2.0);
+  col = mix(col, vec3(1.0, 0.95, 0.84), glint * 0.5);
   gl_FragColor = vec4(col, a);
 }
-`;function lD({still:t}){let r=x.useRef(null),i=x.useMemo(()=>{let t=e()?70:120,n=e()?56:90,r=e=>-26+52*e/t,i=e=>4+-44*e/n,a=[];for(let e=0;e<=n;e++)for(let n=0;n<t;n++)a.push(r(n),0,i(e),r(n+1),0,i(e));for(let e=0;e<=t;e++)for(let t=0;t<n;t++)a.push(r(e),0,i(t),r(e),0,i(t+1));let o=new G;return o.setAttribute(`position`,new W(a,3)),o},[]),a=x.useMemo(()=>({uTime:{value:4},uPointer:{value:new V(6,-8)},uGold:{value:new U(`#E2C383`)},uSteel:{value:new U(`#5B76A8`)}}),[]);return aw((e,i)=>{if(!r.current)return;let a=r.current.uniforms;t||(a.uTime.value+=i);let o=t?6:n.pointerX*14,s=t?-8:-6-(n.pointerY+1)*6;a.uPointer.value.x+=(o-a.uPointer.value.x)*.05,a.uPointer.value.y+=(s-a.uPointer.value.y)*.05;let c=e.camera;c.position.x=ea.damp(c.position.x,t?0:n.pointerX*1.2,2,i),c.position.y=ea.damp(c.position.y,t?3.4:3.4-n.pointerY*.4,2,i),c.lookAt(0,-2.2,-10)}),h9.jsx(`lineSegments`,{geometry:i,frustumCulled:!1,children:h9.jsx(`shaderMaterial`,{ref:r,vertexShader:sD,fragmentShader:cD,uniforms:a,transparent:!0,depthWrite:!1,blending:2})})}function uD(){let e=x.useMemo(()=>matchMedia(`(prefers-reduced-motion: reduce)`),[]),[t,n]=x.useState(e.matches);return x.useEffect(()=>{let t=e=>n(e.matches);return e.addEventListener(`change`,t),()=>e.removeEventListener(`change`,t)},[e]),t}function dD({host:e}){let t=xE(x.useRef(e)),n=uD();return h9.jsx(bE,{dpr:[1,2],camera:{position:[0,3.4,6],fov:58,far:80},gl:{antialias:!0,alpha:!0,powerPreference:`low-power`},frameloop:n?`demand`:t?`always`:`never`,children:h9.jsx(lD,{still:n})})}function fD(e,t,n,r){let i=document.createElement(`div`);i.className=t,i.setAttribute(`aria-hidden`,`true`),r?r.after(i):e.prepend(i),C.createRoot(i).render(x.createElement(x.Suspense,{fallback:null},x.createElement(n,{host:e}))),requestAnimationFrame(()=>setTimeout(()=>i.classList.add(`on`),250))}function pD(){let e=document.querySelector(`.hero`);e&&fD(e,`fx-hero`,nD,e.querySelector(`.desk`));let t=document.querySelector(`section.skills`);t&&fD(t,`fx-skills`,oD);let n=document.querySelector(`section.cred`);n&&fD(n,`fx-cred`,dD);let r=document.querySelector(`section.matters`);r&&fD(r,`fx-cred`,dD)}export{pD as mountScenes};
+`;function lD({still:t,position:r,tilt:i,r0:a,r1:o,petals:s,lines:c,dir:l,alpha:u,spin:d}){let f=x.useRef(null),p=x.useRef(null),m=x.useMemo(()=>{let t=e()?520:900,n=e()?Math.ceil(c*.6):c,r=new Float32Array(n*t*2),i=new Float32Array(n*t*2),a=0;for(let e=0;e<n;e++)for(let o=0;o<t;o++)r[a]=o/t,i[a++]=e/(n-1),r[a]=(o+1)/t,i[a++]=e/(n-1);let o=new G;return o.setAttribute(`position`,new Sc(new Float32Array(n*t*2*3),3)),o.setAttribute(`aT`,new Sc(r,1)),o.setAttribute(`aI`,new Sc(i,1)),o},[c]),h=x.useMemo(()=>({uTime:{value:6},uR0:{value:a},uR1:{value:o},uPetals:{value:s},uDir:{value:l},uAlpha:{value:u},uPointer:{value:new H(99,99,0)},uGold:{value:new U(`#E2C383`)},uSteel:{value:new U(`#5B76A8`)}}),[a,o,s,l,u]),g=x.useMemo(()=>new H,[]);return aw((e,r)=>{if(!p.current||!f.current)return;let i=p.current.uniforms;t||(i.uTime.value+=r,f.current.rotation.z+=r*d*l),g.set(n.pointerX,-n.pointerY,.5).unproject(e.camera).sub(e.camera.position).normalize();let a=-e.camera.position.z/g.z,o=e.camera.position.x+g.x*a,s=e.camera.position.y+g.y*a;i.uPointer.value.x+=(o-i.uPointer.value.x)*.08,i.uPointer.value.y+=(s-i.uPointer.value.y)*.08}),h9.jsx(`lineSegments`,{ref:f,geometry:m,position:r,rotation:[i[0],i[1],0],frustumCulled:!1,children:h9.jsx(`shaderMaterial`,{ref:p,vertexShader:sD,fragmentShader:cD,uniforms:h,transparent:!0,depthWrite:!1,blending:2})})}function uD({still:e}){return aw((t,r)=>{let i=t.camera;i.position.x=ea.damp(i.position.x,e?0:n.pointerX*.7,2,r),i.position.y=ea.damp(i.position.y,e?0:-n.pointerY*.45,2,r),i.lookAt(0,0,0)}),null}function dD(){let e=x.useMemo(()=>matchMedia(`(prefers-reduced-motion: reduce)`),[]),[t,n]=x.useState(e.matches);return x.useEffect(()=>{let t=e=>n(e.matches);return e.addEventListener(`change`,t),()=>e.removeEventListener(`change`,t)},[e]),t}function fD({host:t}){let n=xE(x.useRef(t)),r=dD(),i=e();return h9.jsxs(bE,{dpr:[1,2],camera:{position:[0,0,9],fov:50},gl:{antialias:!0,alpha:!0,powerPreference:`low-power`},frameloop:r?`demand`:n?`always`:`never`,children:[h9.jsx(uD,{still:r}),h9.jsx(lD,{still:r,position:i?[1.6,2.6,-1]:[7.4,.8,-1],tilt:[-.25,-.35],r0:3.1,r1:4.6,petals:18,lines:28,dir:1,alpha:.07,spin:.035}),h9.jsx(lD,{still:r,position:i?[1.6,2.6,-1]:[7.4,.8,-1],tilt:[-.25,-.35],r0:1.5,r1:2.6,petals:12,lines:20,dir:-1,alpha:.06,spin:.05}),h9.jsx(lD,{still:r,position:i?[-2.2,-5,-3]:[-8.6,-4.4,-3],tilt:[.3,.35],r0:1.8,r1:2.9,petals:14,lines:18,dir:-1,alpha:.05,spin:.03})]})}function pD(e,t,n,r){let i=document.createElement(`div`);i.className=t,i.setAttribute(`aria-hidden`,`true`),r?r.after(i):e.prepend(i),C.createRoot(i).render(x.createElement(x.Suspense,{fallback:null},x.createElement(n,{host:e}))),requestAnimationFrame(()=>setTimeout(()=>i.classList.add(`on`),250))}function mD(){let e=document.querySelector(`.hero`);e&&pD(e,`fx-hero`,nD,e.querySelector(`.desk`));let t=document.querySelector(`section.skills`);t&&pD(t,`fx-skills`,oD);let n=document.querySelector(`section.cred`);n&&pD(n,`fx-cred`,fD);let r=document.querySelector(`section.matters`);r&&pD(r,`fx-cred`,fD)}export{mD as mountScenes};
