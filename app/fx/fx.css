@@ -132,3 +132,9 @@ html.lenis, html.lenis body { height: auto; }
 .footer .fx-sig-glint { fill: none; stroke: #8FA6CF; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(91,118,168,.85)); }
 .footer .fx-sig-nib { fill: #16284A; filter: drop-shadow(0 0 7px rgba(36,60,102,.75)) drop-shadow(0 0 2px #0E1B33); }
 @media (max-width: 760px) { .footer .fx-sign { position: relative; left: auto; bottom: auto; width: 78vw; margin: 2.4rem 0 -1.4rem auto; } }
+
+/* Footer globe: a navy dotted globe turning in the footer's top-right corner, behind the content. */
+.footer .fx-foot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+.footer .fx-foot.on { opacity: 1; }
+.footer .fx-foot canvas { display: block; }
+@media (prefers-reduced-motion: reduce) { .footer .fx-foot { transition: none; } }

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import HeroSheets from './HeroSheets'
 import SkillsField from './SkillsField'
 import BandGuilloche from './BandGuilloche'
+import FooterGlobe from './FooterGlobe'
 
 /** Loaded only when WebGL is available: React, three.js and the two scenes. */
 function mount(host: HTMLElement, cls: string, Comp: ComponentType<{ host: HTMLElement }>, after?: Element | null) {
@@ -24,4 +25,6 @@ export function mountScenes() {
   if (cred) mount(cred, 'fx-cred', BandGuilloche)
   const matters = document.querySelector<HTMLElement>('section.matters')
   if (matters) mount(matters, 'fx-cred', BandGuilloche)
+  const footer = document.querySelector<HTMLElement>('footer.footer')
+  if (footer) mount(footer, 'fx-foot', FooterGlobe)
 }
