@@ -44,6 +44,9 @@ function scrollMotion() {
     })
     // hero content eases up and dims as the page moves on
     gsap.to('.hero-inner', { yPercent: -10, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+    // the photo clears out early, so the floating pages behind it are seen plainly
+    gsap.to('.hero-photo', { opacity: 0, scale: 0.9, yPercent: -6, filter: 'blur(8px)', ease: 'power1.in',
+      scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: 0.6 } })
   }
 
   // photographs drift inside their frames
@@ -196,6 +199,98 @@ function aboutTitle() {
   })
 }
 
+/** Credentials: panels rise out of depth, headings and rows arrive in a measured stagger,
+ *  the panels tilt toward the cursor with a glare, and the timeline writes itself in. */
+function credMotion() {
+  const sec = document.querySelector<HTMLElement>('section.cred')
+  if (!sec) return
+  const panels = [...sec.querySelectorAll<HTMLElement>('.panel-dark, .panel-light')]
+
+  // headings: short copy only, so characters can rise individually
+  const heads = [...sec.querySelectorAll<HTMLElement>('h3')].map((h3) => {
+    const label = h3.textContent!.trim()
+    h3.setAttribute('aria-label', label)
+    const chars: HTMLElement[] = []
+    ;[...h3.childNodes].forEach((n) => {
+      if (n.nodeType !== Node.TEXT_NODE || !n.textContent!.trim()) return
+      const wrap = document.createElement('span')
+      wrap.className = 'fx-hd'
+      wrap.setAttribute('aria-hidden', 'true')
+      wrap.innerHTML = n.textContent!.split(/(\s+)/).map((w) => /^\s+$/.test(w) ? w
+        : `<span class="fx-hw">${[...w].map((c) => `<span class="fx-hc">${c}</span>`).join('')}</span>`).join('')
+      n.replaceWith(wrap)
+      chars.push(...wrap.querySelectorAll<HTMLElement>('.fx-hc'))
+    })
+    return { h3, chars, ico: h3.querySelector<HTMLElement>(':scope > .ico-box') }
+  })
+
+  panels.forEach((panel, pi) => {
+    const rows = [...panel.querySelectorAll<HTMLElement>('.creds > li')]
+    const icons = [...panel.querySelectorAll<HTMLElement>('.creds .ico-box')]
+    const mine = heads.filter((h) => panel.contains(h.h3))
+    gsap.set(panel, { transformPerspective: 1400, transformOrigin: '50% 100%' })
+    const tl = gsap.timeline({ paused: true, delay: pi * 0.12 })
+    tl.fromTo(panel, { opacity: 0, y: 90, rotateX: 14, scale: 0.94, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', clearProps: 'filter' })
+    mine.forEach((h, i) => {
+      if (h.ico) tl.fromTo(h.ico, { scale: 0.3, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.25 + i * 0.5)
+      tl.fromTo(h.chars, { yPercent: 110, rotateX: -70, opacity: 0 },
+        { yPercent: 0, rotateX: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.022 }, 0.3 + i * 0.5)
+    })
+    if (rows.length) tl.fromTo(rows, { opacity: 0, y: 26, filter: 'blur(8px)' },
+      { opacity: 1, y: 0, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'expo.out', stagger: 0.08, clearProps: 'filter,transform' }, 0.45)
+    if (icons.length) tl.fromTo(icons, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(2.2)', stagger: 0.08 }, 0.6)
+    ScrollTrigger.create({ trigger: panel, start: 'top 82%', once: true, onEnter: () => tl.play() })
+
+    // Milestones arrive one at a time as each reaches the reader.
+    panel.querySelectorAll<HTMLElement>('.timeline > li').forEach(milestone)
+
+    // the panel leans toward the cursor; a soft glare follows it (mouse only)
+    if (!fine) return
+    const glare = document.createElement('span')
+    glare.className = 'fx-glare'
+    glare.setAttribute('aria-hidden', 'true')
+    panel.append(glare)
+    const rx = gsap.quickTo(panel, 'rotateX', { duration: 0.8, ease: 'power3.out' })
+    const ry = gsap.quickTo(panel, 'rotateY', { duration: 0.8, ease: 'power3.out' })
+    panel.addEventListener('pointermove', (e) => {
+      if (tl.isActive()) return
+      const r = panel.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+      rx((0.5 - y) * 5)
+      ry((x - 0.5) * 6)
+      panel.style.setProperty('--gx', `${x * 100}%`)
+      panel.style.setProperty('--gy', `${y * 100}%`)
+    })
+    panel.addEventListener('pointerleave', () => { rx(0); ry(0) })
+  })
+}
+
+/** One milestone: the dot lands with a gold burst, the year counts up to itself,
+ *  then the title and the description follow it in. */
+function milestone(li: HTMLElement) {
+  const yr = li.querySelector<HTMLElement>('.yr')
+  const title = li.querySelector<HTMLElement>(':scope > b')
+  const body = li.querySelector<HTMLElement>(':scope > p')
+  const year = yr ? Number(yr.textContent) : NaN
+  if (yr && year) yr.setAttribute('aria-label', String(year))
+  li.classList.add('fx-ms')
+  gsap.set(li, { opacity: 0, x: -28 })
+  if (title) gsap.set(title, { opacity: 0, y: 16, clipPath: 'inset(0 100% 0 0)' })
+  if (body) gsap.set(body, { opacity: 0, y: 12, filter: 'blur(6px)' })
+
+  const tl = gsap.timeline({ paused: true })
+  tl.to(li, { opacity: 1, x: 0, duration: 0.9, ease: 'expo.out' })
+    .call(() => li.classList.add('fx-landed'), [], 0.05)
+  if (yr && year) {
+    const o = { v: year - 14 }
+    tl.to(o, { v: year, duration: 1.1, ease: 'expo.out', onUpdate: () => { yr.textContent = String(Math.round(o.v)) } }, 0)
+  }
+  if (title) tl.to(title, { opacity: 1, y: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'expo.out' }, 0.18)
+  if (body) tl.to(body, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', clearProps: 'filter' }, 0.32)
+  ScrollTrigger.create({ trigger: li, start: 'top 88%', once: true, onEnter: () => tl.play() })
+}
+
 function cardSpotlight() {
   document.querySelectorAll<HTMLElement>('.svc').forEach((card) => {
     const spot = document.createElement('span')
@@ -225,6 +320,8 @@ function magneticButtons() {
 
 function start() {
   injectStyles()
+  // Credentials becomes a deep navy band; the aurora canvas paints over this fallback when WebGL is on.
+  document.querySelector('section.cred')?.classList.add('fx-band')
   // React, three.js and the scenes load as a separate chunk, only with WebGL.
   if (hasWebGL()) import('./mount3d').then((m) => m.mountScenes())
   if (still) return
@@ -235,6 +332,7 @@ function start() {
   aboutTitle()
   scrollMotion()
   cardSpotlight()
+  credMotion()
   if (fine) magneticButtons()
   addEventListener('load', () => ScrollTrigger.refresh())
 }

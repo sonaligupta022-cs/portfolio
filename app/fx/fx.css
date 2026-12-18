@@ -41,3 +41,71 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Split words must never break between their letters. */
 .hero h1 .ln > span, .footer .big > span, #about-title .fx-w { white-space: nowrap; }
+
+/* Credentials: a deep navy band with a navy-and-gold aurora (WebGL) over a CSS gradient fallback. */
+.cred.fx-band { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(80px, 10vw, 130px);
+  background:
+    radial-gradient(60% 70% at 15% 20%, rgba(36,60,102,.9), transparent 70%),
+    radial-gradient(50% 60% at 85% 80%, rgba(212,178,106,.16), transparent 70%),
+    linear-gradient(160deg, #0E1B33, #081020); }
+.cred .fx-cred { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.cred .fx-cred.on { opacity: 1; }
+.cred .fx-cred canvas { display: block; }
+/* The terrain stays in view while the tall section scrolls past (overflow: clip above keeps sticky working). */
+.cred .fx-cred > div { position: sticky !important; top: 0; height: 100vh !important; height: 100lvh !important; }
+/* The dark panel becomes glass over the aurora; the light panel lifts off it. */
+.cred.fx-band .panel-dark { background: linear-gradient(160deg, rgba(22,40,74,.55), rgba(8,16,32,.55)); border: 1px solid rgba(212,178,106,.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 80px -30px rgba(0,0,0,.6); }
+.cred.fx-band .panel-light { box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
+@media (prefers-reduced-motion: reduce) { .cred .fx-cred { transition: none; } }
+
+/* ---- Credentials motion ---- */
+/* The layer plays the panels' entrance itself, so the page's own fade is switched off here. */
+.fx-on .cred .rv { opacity: 1; transform: none; transition: none; }
+.cred .fx-hd { display: inline; }
+.cred .fx-hw { display: inline-block; white-space: nowrap; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: bottom; perspective: 400px; }
+.cred .fx-hc { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+
+@property --fx-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+/* A thin gold light travels round the glass panel's edge. */
+.cred.fx-band .panel-dark::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--fx-ang), transparent 0 62%, rgba(212,178,106,.0) 66%, rgba(230,201,137,.95) 74%, rgba(212,178,106,0) 82%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: fx-orbit 7s linear infinite; }
+@keyframes fx-orbit { to { --fx-ang: 360deg; } }
+
+/* Cursor glare on both panels. */
+.cred .panel-light { position: relative; overflow: hidden; }
+.cred .fx-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s ease; mix-blend-mode: soft-light;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,244,218,.55), transparent 55%); }
+.cred .panel-dark .fx-glare { mix-blend-mode: screen; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(212,178,106,.16), transparent 60%); }
+.cred .panel-dark:hover .fx-glare, .cred .panel-light:hover .fx-glare { opacity: 1; }
+
+/* Credential rows: a band of light sweeps across on hover; the icon tile warms to gold. */
+.cred.fx-band .creds li { position: relative; overflow: hidden; }
+.cred.fx-band .creds li::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,244,218,.10) 45%, rgba(255,244,218,.18) 50%, transparent 60%); }
+.cred.fx-band .creds li:hover::after { transform: translateX(120%) skewX(-18deg); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+.cred.fx-band .creds .ico-box { transition: background-color .4s, box-shadow .4s, color .4s; }
+.cred.fx-band .creds li:hover .ico-box { background: rgba(212,178,106,.24); box-shadow: 0 0 0 1px rgba(212,178,106,.45), 0 0 22px rgba(212,178,106,.35); }
+
+/* Timeline: the fill is gold with a glowing head; each lit milestone sends out a ring. */
+.cred.fx-band .timeline::after { background: linear-gradient(#B8954E, #D4B26A); box-shadow: 0 0 10px rgba(212,178,106,.55); }
+.cred.fx-band .timeline li.lit::before { background: #D4B26A; border-color: #D4B26A; box-shadow: 0 0 0 0 rgba(212,178,106,.55); animation: fx-ring 2.4s ease-out infinite; }
+@keyframes fx-ring { 0% { box-shadow: 0 0 0 0 rgba(212,178,106,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(212,178,106,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cred.fx-band .panel-dark::before, .cred.fx-band .timeline li.lit::before { animation: none; }
+}
+
+/* Milestones: each dot lands with a gold burst; a hovered milestone warms to gold. */
+.cred .timeline li.fx-ms::after { content: ""; position: absolute; left: calc(-2.2rem - 6px); top: 2px; width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid rgba(212,178,106,.8); opacity: 0; transform: scale(.2); pointer-events: none; }
+.cred .timeline li.fx-landed::after { animation: fx-burst 1.1s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes fx-burst { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(2.4); } }
+.cred .timeline li.fx-ms::before { transition: background-color .4s, border-color .4s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.cred .timeline li.fx-ms:not(.fx-landed)::before { transform: scale(0); }
+.cred .timeline li.fx-ms .yr { display: inline-block; font-variant-numeric: tabular-nums; transition: color .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.cred .timeline li.fx-ms:hover .yr { color: #B8954E; transform: translateX(4px); }
+.cred .timeline li.fx-ms:hover::before { transform: scale(1.35); }

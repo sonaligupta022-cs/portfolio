@@ -65,7 +65,7 @@ function Sheets({ still }: { still: boolean }) {
   const refs = useRef<(THREE.Group | null)[]>([])
 
   useFrame((state, dt) => {
-    const t = still ? 0 : state.clock.elapsedTime
+    const t = still ? 0 : state.clock.elapsedTime * 2 // twice the original drift
     sheets.forEach((s, i) => {
       const m = refs.current[i]
       if (!m) return
