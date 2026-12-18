@@ -270,7 +270,9 @@
   .skill.feature { background: linear-gradient(160deg, rgba(212,178,106,.16), rgba(255,255,255,.04) 60%); border-color: rgba(212,178,106,.3); }
   .skill-top { display: flex; align-items: center; gap: .9rem; }
   .skill-top .ico-box { width: 44px; height: 44px; background: rgba(212,178,106,.14); }
-  .skill h3 { margin: 0; font-size: 1.2rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+  .skill h3, .skill-h { margin: 0; font-size: 1.2rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+  .skill-h { display: block; }
+  .skill h3.skill-head { font: inherit; letter-spacing: normal; }
   .skill-top small { display: block; color: rgba(255,255,255,.55); font-size: .84rem; }
   .skill > p { margin: 1rem 0 0; color: rgba(255,255,255,.7); font-size: .95rem; max-width: 46rem; }
   .skill ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
@@ -282,6 +284,40 @@
   .skills.filtering .skill.miss { opacity: .45; }
   .skill-empty { display: none; margin: 1.2rem 0 0; color: rgba(255,255,255,.65); }
   .skills.none .skill-empty { display: block; }
+  /* Skills accordion: with scripts on, each practice area is a row that opens on its own; one open at a time. */
+  .js .skill-grid { grid-template-columns: 1fr; gap: 12px; }
+  .js .skill-grid .skill.wide { grid-column: auto; }
+  .js .skill { padding: 0; }
+  .skill-toggle { display: flex; width: 100%; align-items: center; gap: .9rem; padding: 1.25rem 1.5rem; margin: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 22px; }
+  .skill-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px; }
+  .skill-toggle .skill-top { flex: 1; min-width: 0; }
+  .skill-toggle .ico-box { flex-shrink: 0; }
+  .skill-meta { margin-left: auto; display: flex; align-items: center; gap: .9rem; flex-shrink: 0; }
+  .skill-n { font-size: .82rem; color: rgba(255,255,255,.6); white-space: nowrap; }
+  .skill-n b { color: var(--mint); font-weight: 650; }
+  .skill-pm { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); transition: background-color .4s, border-color .4s, transform .55s var(--ease); }
+  .skill-pm::before, .skill-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: currentColor; border-radius: 2px; transition: transform .55s var(--ease); }
+  .skill-pm::after { transform: rotate(90deg); }
+  .skill-toggle:hover .skill-pm { border-color: var(--mint); }
+  .skill.open .skill-pm { background: var(--mint); border-color: var(--mint); color: var(--forest); transform: rotate(180deg); }
+  .skill.open .skill-pm::after { transform: rotate(0deg); }
+  .skill-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .skill.open .skill-body { grid-template-rows: 1fr; }
+  .skill-inner { overflow: hidden; min-height: 0; padding: 0 1.5rem; }
+  .skill-inner > :last-child { margin-bottom: 1.7rem; }
+  .skill-inner > * { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s var(--ease); }
+  .skill.open .skill-inner > * { opacity: 1; transform: none; transition-delay: .12s; }
+  .skill.open .skill-inner > ul { transition-delay: .2s; }
+  .js .skill.open { background: rgba(255,255,255,.075); border-color: rgba(212,178,106,.45); }
+  @media (max-width: 560px) {
+    .skill-toggle { padding: 1.1rem 1.1rem; gap: .7rem; }
+    .skill-inner { padding: 0 1.1rem; }
+    .skill-n { display: none; }
+    .skill-pm { width: 34px; height: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skill-body, .skill-inner > *, .skill-pm, .skill-pm::before, .skill-pm::after { transition: none; }
+  }
   .ways { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; padding: 1.3rem 1.7rem; border-radius: 22px; border: 1px dashed rgba(255,255,255,.2); color: rgba(255,255,255,.8); font-size: .95rem; }
   .ways b { color: var(--mint); font-weight: 600; margin-right: .4rem; }
   .ways span { display: inline-flex; align-items: center; gap: .5rem; }
@@ -856,6 +892,39 @@
   if (!reduce) setTimeout(() => document.querySelectorAll('.glass [data-count]').forEach(countUp), 750);
 
   /* services: expand the hovered/focused card */
+  // skills accordion: each area collapsed by default, one open at a time
+  const skills = [...document.querySelectorAll('#skill-grid .skill')];
+  let openSkill = null;
+  const setOpen = (c, on) => {
+    c.classList.toggle('open', on);
+    c.querySelector('.skill-toggle').setAttribute('aria-expanded', String(on));
+    c.querySelector('.skill-body').inert = !on;
+  };
+  skills.forEach((c, i) => {
+    const top = c.querySelector('.skill-top'), n = c.querySelectorAll('li').length;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'skill-toggle';
+    btn.id = 'skill-t' + i; btn.setAttribute('aria-controls', 'skill-b' + i);
+    // heading > button, the accessible accordion pattern: the title becomes a span inside the button
+    const h3 = top.querySelector('h3'), title = document.createElement('span');
+    title.className = 'skill-h'; title.innerHTML = h3.innerHTML; h3.replaceWith(title);
+    const head = document.createElement('h3'); head.className = 'skill-head';
+    top.replaceWith(head); head.append(btn); btn.append(top);
+    btn.insertAdjacentHTML('beforeend', `<span class="skill-meta"><span class="skill-n"><b>${n}</b> skills</span><span class="skill-pm" aria-hidden="true"></span></span>`);
+    const body = document.createElement('div'), inner = document.createElement('div');
+    body.className = 'skill-body'; body.id = 'skill-b' + i; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', btn.id);
+    inner.className = 'skill-inner';
+    [...c.children].filter(el => el !== head).forEach(el => inner.append(el));
+    body.append(inner); c.append(body);
+    setOpen(c, false);
+    btn.addEventListener('click', () => {
+      const opening = !c.classList.contains('open');
+      skills.forEach(x => setOpen(x, opening && x === c));
+      openSkill = opening ? c : null;
+      // if closing the area above pulled this row off screen, bring its heading back into view
+      if (opening) setTimeout(() => { const r = btn.getBoundingClientRect(); if (r.top < 100) scrollBy({ top: r.top - 120, behavior: reduce ? 'auto' : 'smooth' }); }, 620);
+    });
+  });
   // skill search
   const sq = document.getElementById('skill-q'), sk = document.getElementById('skills');
   if (sq) sq.addEventListener('input', () => {
@@ -867,6 +936,9 @@
       c.classList.toggle('miss', !!q && !n); hits += n;
     });
     sk.classList.toggle('none', !!q && !hits);
+    // while searching, every area with a match is open; clearing restores the one that was open
+    if (q) skills.forEach(c => setOpen(c, !c.classList.contains('miss')));
+    else skills.forEach(c => setOpen(c, c === openSkill));
   });
   const cards = [...document.querySelectorAll('.svc')];
   const activate = c => cards.forEach(x => x.classList.toggle('on', x === c));
