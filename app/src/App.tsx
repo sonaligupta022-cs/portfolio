@@ -35,7 +35,7 @@ const AREAS: { part: Part; name: string; text: string; tags: string }[] = [
 const ROLES = [
   { years: '2025 – now', firm: 'Hero Cycles Limited', title: 'Company Secretary & Legal Manager', where: 'Gurugram · reports to the CFO', text: "Runs secretarial and legal work for Hero Cycles and 28 domestic and international entities with a team of three company secretaries. Part of the IPO team for Hero Motors Limited, through every stage of the process." },
   { years: '2023 – 2025', firm: 'Machino Polymers Limited', title: 'Company Secretary & Legal Adviser', where: 'Gurugram · reports to the CFO and MD', text: 'Sole CS and legal adviser to the board of a ₹1,000 crore PP compound maker with seven group companies and a Dubai subsidiary. Closed the gaps internal audit raised.' },
-  { years: '2013 – 2023', firm: 'Trimula Industries Limited', title: 'Company Secretary', where: 'Prayagraj · reports to the MD', text: 'Sole CS for over ten years at a ₹550 crore sponge iron and billets maker with eight group companies. Zero adverse observations in any audit.' },
+  { years: '2013 – 2023', firm: 'Trimula Industries Limited', title: 'Company Secretary', where: 'Varanasi · reports to the MD', text: 'Sole CS for over ten years at a ₹550 crore sponge iron and billets maker with eight group companies. Zero adverse observations in any audit.' },
   { years: '2010 – 2013', firm: 'Manoj Kr. Mandal & Associates', title: 'Company Secretary trainee', where: 'New Delhi', text: 'ROC filings and secretarial practice for 500+ client companies while completing the CS course and an LL.B., placing third in her law batch.' },
 ]
 
