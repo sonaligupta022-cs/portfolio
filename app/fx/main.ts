@@ -292,7 +292,7 @@ function milestone(li: HTMLElement) {
 }
 
 /** Footer signature: "Sonali Gupta" is signed in gold ink, left to right, with a glinting nib
- *  at the pen's edge; a flourish underlines it, then a glint of light runs along the flourish. */
+ *  at the pen's edge; a flourish underlines it, a glint of light runs along the flourish, then it fades and is signed again. */
 function footerSignature() {
   const foot = document.querySelector<HTMLElement>('.footer')
   if (!foot) return
@@ -335,7 +335,7 @@ function footerSignature() {
   }
 
   const pen = { x: 0 }
-  const tl = gsap.timeline({ paused: true })
+  const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.5 })
   // the pen travels left to right, the ink outline is laid down, then the ink fills in
   tl.to(pen, {
     x: 1040, duration: 2.6, ease: 'power1.inOut',
@@ -352,9 +352,12 @@ function footerSignature() {
     // the flourish is drawn in one stroke
     .to(flo, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, 2.35)
     .set(glint, { opacity: 1 })
-    // afterwards, now and then, light runs along the flourish
-    .fromTo(glint, { strokeDashoffset: 90 }, { strokeDashoffset: -len, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 5 }, 3.6)
-  ScrollTrigger.create({ trigger: foot, start: 'top 70%', once: true, onEnter: () => tl.play() })
+    // light runs along the flourish once
+    .fromTo(glint, { strokeDashoffset: 90 }, { strokeDashoffset: -len, duration: 1.6, ease: 'power2.inOut' }, 3.6)
+    // the finished signature holds, then fades before the next signing
+    .to(box, { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, 7)
+  // loops while the footer is in view, pauses when it is not
+  ScrollTrigger.create({ trigger: foot, start: 'top 70%', animation: tl, toggleActions: 'play pause resume pause' })
 }
 
 function cardSpotlight() {
