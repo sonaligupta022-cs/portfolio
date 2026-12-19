@@ -40,7 +40,7 @@ const ROLES = [
 ]
 
 const WORK: { value: number; prefix?: string; suffix?: string; label?: string; title: string; text: string; where: string }[] = [
-  { value: 175, prefix: '₹', suffix: ' Cr', title: 'Bank facilities, minus the risky clauses', text: "SBI's ₹150 crore working capital and ICICI's ₹25 crore paying agent documents, negotiated until the clauses exposing the company were out.", where: 'Hero Cycles, 2025' },
+  { value: 800, prefix: '₹', suffix: ' Cr', title: 'Bank facilities, minus the risky clauses', text: "Credit facility documents worth ₹800 crore with multiple banks, including SBI and ICICI, negotiated until the clauses exposing the company were out.", where: 'Hero Cycles, 2025' },
   { value: 0, label: 'Dubai', title: 'Preference shares where only equity was expected', text: 'Reviewed UAE company law, clarified the provisions with Dubai authorities and completed the allotment in the subsidiary.', where: 'Machino Polymers, 2024' },
   { value: 150, prefix: '₹', suffix: ' Cr', title: 'A coal import, from contract to delivery', text: 'Trade agreements, FEMA filings and remittances, customs, port handling and rail freight, through to the buyer.', where: 'Trimula Industries, 2016' },
   { value: 144, prefix: '₹', suffix: ' Cr', title: 'Private placement and a new partner', text: 'Due diligence with EY and Diwan Ji Desai for a partner taking a 50% stake, through documents, filings and allotment.', where: 'Trimula Industries, 2014' },
